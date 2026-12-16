@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OneOfOne – Dein Radio. Dein Design.</title>
+<meta name="description" content="OneOfOne macht den Startbildschirm deines Android-Autoradios zu deinem eigenen: mehrere Designs, Lyrics im Takt und eine App, mit der du alles vom iPhone aus gestaltest.">
+<meta name="theme-color" content="#0A0807">
+<meta property="og:title" content="OneOfOne – Dein Radio. Dein Design.">
+<meta property="og:description" content="Fertige Designs oder dein eigenes, Lyrics im Takt und ein Editor am iPhone. Für Android-Autoradios.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/radio-bernstein-de.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/symbol-180.png">
+<link rel="preload" href="fonts/inter-200.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<!-- Das Zeichen „1/1“: drei Striche mit warmem Verlauf, einmal erklärt, überall benutzt -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="zv" gradientUnits="userSpaceOnUse" x1="30" y1="28" x2="92" y2="94">
+      <stop offset="0" stop-color="#FFE0AE"/><stop offset=".5" stop-color="#F2A541"/><stop offset="1" stop-color="#E06A2E"/>
+    </linearGradient>
+    <symbol id="zeichen" viewBox="24 24 72 72">
+      <path d="M37 40V80M70 35L50 85M83 40V80" fill="none" stroke="url(#zv)" stroke-width="9.5" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="leiste" id="leiste">
+  <div class="mitte">
+    <a class="logo" href="#oben" aria-label="OneOfOne"><svg aria-hidden="true"><use href="#zeichen"/></svg>OneOfOne</a>
+    <nav aria-label="Bereiche" data-en-label="Sections">
+      <a href="#designs">Designs</a>
+      <a href="#lyrics">Lyrics</a>
+      <a href="#app" data-en="App">App</a>
+      <a href="#radios" data-en="Radios">Radios</a>
+      <a href="#fragen" data-en="Questions">Fragen</a>
+    </nav>
+    <div class="sprache" role="group" aria-label="Sprache">
+      <button type="button" data-sprache="de" aria-pressed="true">DE</button>
+      <button type="button" data-sprache="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="knopf voll klein" href="#laden" data-en="Get it">Laden</a>
+  </div>
+</header>
+
+<main id="oben">
+
+<section class="einstieg">
+  <div class="mitte">
+    <p class="marke" data-en="For Android car radios">Für Android-Autoradios</p>
+    <h1><span data-en="Your radio.">Dein Radio.</span><span data-en="Your design.">Dein Design.</span></h1>
+    <p class="fliess" data-en="OneOfOne turns the home screen of your Android head unit into something of your own, and you shape it from your iPhone.">OneOfOne macht aus dem Startbildschirm deines Android-Radios etwas Eigenes, gestaltet vom iPhone aus.</p>
+    <div class="knoepfe">
+      <a class="knopf voll" href="#laden" data-en="Get OneOfOne">OneOfOne laden</a>
+      <a class="knopf leer" href="#designs" data-en="See the designs">Designs ansehen</a>
+    </div>
+    <div class="spur" aria-hidden="true"><i></i></div>
+    <div class="zusagen">
+      <div class="kommt"><b data-en="One of one">Unikat</b><span data-en="Pick a ready-made design or build your own. In the end, no radio looks like yours.">Nimm ein fertiges Design oder bau dein eigenes. Am Ende sieht kein Radio aus wie deins.</span></div>
+      <div class="kommt"><b data-en="In time">Im Takt</b><span data-en="Lyrics run line by line with the song, even where your radio has no internet.">Lyrics laufen Zeile für Zeile mit dem Song, auch dort, wo dein Radio kein Internet hat.</span></div>
+      <div class="kommt"><b data-en="No server">Kein Server</b><span data-en="No account with us. Your settings live in your radio, your phone is the remote.">Kein Konto bei uns. Deine Einstellungen liegen in deinem Radio, dein Handy ist die Fernbedienung.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="designs">
+  <div class="mitte">
+    <div class="kopf kommt">
+      <p class="marke" data-en="Designs">Designs</p>
+      <h2 class="gross" data-en="Endless possibilities. <em>Ready-made or your own.</em>">Unendlich Möglichkeiten. <em>Fertig oder selbst kreiert.</em></h2>
+    </div>
+    <div class="designs">
+      <div class="links kommt">
+        <div class="liste" id="liste" role="tablist" aria-label="Designs"></div>
+      </div>
+      <div class="rechts kommt">
+        <div class="geraet">
+          <div class="schirm" id="wahl" role="img" aria-label="">
+            <img class="an" src="img/radio-original-de.jpg" width="1280" height="720" alt="" loading="lazy">
+            <img src="" width="1280" height="720" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lyrics">
+  <div class="mitte zwei">
+    <div class="kommt">
+      <p class="marke" data-en="Lyrics on the road">Lyrics unterwegs</p>
+      <h2 class="gross" style="margin-top:20px" data-en="Lyrics in time. <em>Even without internet in the car.</em>">Lyrics im Takt. <em>Auch ohne Internet im Auto.</em></h2>
+      <ol class="schritte">
+        <li><span data-en="<b>Your iPhone is already there.</b> For wireless CarPlay it sits in your radio's Wi-Fi anyway."><b>Dein iPhone ist schon da.</b> Für kabelloses CarPlay hängt es ohnehin im WLAN deines Radios.</span></li>
+        <li><span data-en="<b>The app passes on only what's needed.</b> Song, lyrics and cover go through your iPhone, nothing else. No hotspot, no SIM for the radio."><b>Die App reicht nur durch, was nötig ist.</b> Song, Songtext und Cover laufen über dein iPhone, sonst nichts. Kein Hotspot, keine SIM fürs Radio.</span></li>
+        <li><span data-en="<b>The lines follow the music.</b> Even with your iPhone locked in your pocket."><b>Die Zeilen laufen mit der Musik.</b> Auch wenn dein iPhone gesperrt in der Tasche steckt.</span></li>
+      </ol>
+      <p class="klein" data-en="Works with Spotify and wireless CarPlay. Lyrics come from the free database lrclib, so not every song has them.">Geht mit Spotify und kabellosem CarPlay. Die Songtexte kommen aus der freien Datenbank lrclib, deshalb gibt es sie nicht zu jedem Song.</p>
+    </div>
+    <div class="takt kommt" aria-hidden="true">
+      <div class="zeit" id="taktZeit">10:09</div>
+      <div class="balken"><i id="taktBalken"></i></div>
+      <div class="zeilen" id="zeilen"></div>
+      <div class="funk"><i></i><span data-en="Internet via your iPhone">Internet über dein iPhone</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="app">
+  <div class="mitte">
+    <div class="kopf kommt">
+      <p class="marke" data-en="The app">Die App</p>
+      <h2 class="gross" data-en="Your iPhone is the remote.">Dein iPhone ist die Fernbedienung.</h2>
+      <p class="fliess" data-en="Comfortably on your phone instead of on the touchscreen in the dash.">Bequem am Handy statt am Touchscreen im Armaturenbrett.</p>
+    </div>
+    <div class="appwahl">
+      <div class="handy kommt">
+        <div class="rahmen"><div class="hschirm" id="appSchirm" role="img" aria-label="">
+          <img class="an" src="img/app-start-de.jpg" width="640" height="1392" alt="" loading="lazy">
+          <img src="" width="640" height="1392" alt="">
+        </div></div>
+      </div>
+      <div class="appliste kommt" id="appListe" role="tablist" aria-label="Bildschirme der App" data-en-label="Screens of the app">
+        <button type="button" role="tab" data-app="start"><b data-en="Everything at a glance">Alles auf einen Blick</b><span data-en="You see what your radio shows right now. Designs, sounds, connection and your trips are one tap away.">Du siehst, was dein Radio gerade zeigt. Designs, Töne, Verbindung und deine Fahrten sind einen Tipp entfernt.</span></button>
+        <button type="button" role="tab" data-app="designs"><b data-en="Swipe, tap, done">Wischen, tippen, fertig</b><span data-en="Your designs on top, the included ones below. Tap one and your radio switches at once.">Oben deine Designs, darunter die mitgelieferten. Eines antippen, dein Radio schaltet sofort um.</span></button>
+        <button type="button" role="tab" data-app="editor"><b data-en="Build your own">Bau dein eigenes</b><span data-en="Start from any included design or from a blank page. Save, and it's on your radio.">Fang mit einem mitgelieferten Design an oder mit einer leeren Seite. Speichern, und es ist auf deinem Radio.</span></button>
+        <button type="button" role="tab" data-app="sounds"><b data-en="Your welcome sound">Dein Sound zur Begrüßung</b><span data-en="One sound when you switch on the ignition, another when your iPhone connects. From a file or a video, trimmed and evened out by the app.">Ein Sound, wenn du die Zündung anmachst, ein anderer, wenn dein iPhone sich verbindet. Aus einer Datei oder einem Video, die App schneidet und gleicht an.</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="radios">
+  <div class="mitte">
+    <h3 class="zwischen kommt" style="margin-top:0" data-en="Which radios does it run on?">Auf welchen Radios läuft es?</h3>
+    <div class="kompat">
+      <div class="kkarte kommt">
+        <p class="stand ja" data-en="Runs">Läuft</p>
+        <ul>
+          <li><b data-en="Android head units">Android-Radios</b><span data-en="With Android 8 or newer, the typical “China radios” from recent years.">Mit Android 8 oder neuer, die typischen „China-Radios“ der letzten Jahre.</span></li>
+          <li><b data-en="Every screen size">Jede Bildschirmgröße</b><span data-en="From 1024 × 600 to 1920 × 720. Your design fills the screen right to the edge.">Von 1024 × 600 bis 1920 × 720. Dein Design füllt den Bildschirm bis zum Rand.</span></li>
+          <li><b data-en="Wireless CarPlay">Kabelloses CarPlay</b><span data-en="With your CarPlay app, for example ZLink. After starting, CarPlay opens by itself; one tap takes you back anytime.">Mit deiner CarPlay-App, zum Beispiel ZLink. Nach dem Start öffnet CarPlay von selbst, ein Tipp bringt dich jederzeit zurück.</span></li>
+          <li><b data-en="Proven every day">Im Alltag erprobt</b><span data-en="Developed in a real car and used every day, not just in the lab.">Im Auto entwickelt und jeden Tag gefahren, nicht nur im Labor.</span></li>
+        </ul>
+      </div>
+      <div class="kkarte kommt">
+        <p class="stand nein" data-en="Does not run">Läuft nicht</p>
+        <ul>
+          <li><b data-en="Android 7 or older">Android 7 oder älter</b><span data-en="Android itself refuses the installation. Cheap radios with the 8227L chip often show Android 10 to 13 but really run 8.1 or older: with 8.1 it works, below that it doesn't.">Android lehnt die Installation dann selbst ab. Günstige Radios mit dem Chip 8227L zeigen oft Android 10 bis 13 an, haben aber wirklich 8.1 oder älter: Mit 8.1 geht es, darunter nicht.</span></li>
+          <li><b data-en="Radios without Android">Radios ohne Android</b><span data-en="for example ATOTO F7 (Linux) and plain CarPlay screens">zum Beispiel ATOTO F7 (Linux) und reine CarPlay-Bildschirme</span></li>
+          <li><b data-en="Factory radios">Werksradios</b><span data-en="of the car makers">der Autohersteller</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="klein kommt" style="max-width:none" data-en="Just try it: if OneOfOne installs and starts, it runs. Under “Customize → Diagnostics” you see what's really inside your radio.">Probier es einfach aus: Lässt sich OneOfOne installieren und startet, dann läuft es. Unter „Anpassen → Diagnose“ siehst du, was wirklich in deinem Radio steckt.</p>
+  </div>
+</section>
+
+
+<section id="laden">
+  <div class="mitte">
+    <div class="kopf kommt">
+      <p class="marke" data-en="Get it">Laden</p>
+      <h2 class="gross" data-en="Free to download. <em>Ready in three steps.</em>">Kostenlos laden. <em>In drei Schritten startklar.</em></h2>
+    </div>
+    <div class="laden">
+      <div class="plan hell kommt">
+        <p class="marke" data-en="Free">Kostenlos</p>
+        <h3 data-en="Everything you need">Alles, was du brauchst</h3>
+        <ul>
+          <li data-en="Custom designs">Custom Designs</li>
+          <li data-en="Lyrics in time">Lyrics im Takt</li>
+          <li data-en="Control the radio from your phone">Das Radio vom Handy aus steuern</li>
+          <li data-en="The editor for your own designs">Der Editor für eigene Designs</li>
+          <li data-en="Your own sounds when you start the car">Eigene Sounds beim Start</li>
+        </ul>
+        <div class="knoepfe">
+          <a class="knopf voll" data-ziel="apk" href="#laden" data-en="Radio app (APK)">Radio-App (APK)</a>
+          <a class="knopf leer" data-ziel="ios" href="#laden" data-en="iPhone app">iPhone-App</a>
+        </div>
+      </div>
+      <ol class="schritte drei kommt">
+        <li><span data-en="<b>Put the radio app on your radio.</b> Open <b>1of1radio.de/radio</b> in your radio’s browser and tap the button, or bring the file on a USB stick."><b>Radio-App aufs Radio.</b> Im Browser des Radios <b>1of1radio.de/radio</b> öffnen und auf den Knopf tippen, oder die Datei per USB-Stick mitbringen.</span></li>
+        <li><span data-en="<b>Set it as the home screen.</b> The app walks you through it and asks which app shows CarPlay."><b>Als Startbildschirm festlegen.</b> Die App führt dich durch und fragt, welche App CarPlay zeigt.</span></li>
+        <li><span data-en="<b>Pair your iPhone.</b> Open the phone app and scan the code on the radio. Done."><b>iPhone koppeln.</b> Die Handy-App öffnen und den Code am Radio scannen. Fertig.</span></li>
+      </ol>
+    </div>
+    <p class="klein" id="ladenHinweis" style="margin-top:24px" data-en="The iPhone app is coming to the App Store soon. The radio app works on its own until then.">Die iPhone-App kommt bald in den App Store. Die Radio-App läuft bis dahin auch allein.</p>
+  </div>
+</section>
+
+<section id="fragen">
+  <div class="mitte">
+    <div class="kopf kommt">
+      <p class="marke" data-en="Questions">Fragen</p>
+      <h2 class="gross" data-en="Good to know.">Gut zu wissen.</h2>
+    </div>
+    <div class="fragen kommt">
+      <details><summary data-en="Does it replace CarPlay?">Ersetzt das CarPlay?</summary>
+        <p data-en="No. OneOfOne is the screen you see before and next to CarPlay: when the radio wakes up, when you press Home. One button takes you back to CarPlay, and if you like, CarPlay opens by itself after starting.">Nein. OneOfOne ist der Bildschirm, den du vor und neben CarPlay siehst: wenn das Radio aufwacht, wenn du Home drückst. Ein Knopf bringt dich zurück zu CarPlay, und wenn du magst, öffnet sich CarPlay nach dem Start von selbst.</p></details>
+      <details><summary data-en="Does my radio need internet?">Braucht mein Radio Internet?</summary>
+        <p data-en="Not for the designs, the clock and the sounds: fonts and everything else are on board. Lyrics need internet. At home that’s your Wi-Fi, on the road your iPhone passes it on through the app.">Für die Designs, die Uhr und die Töne nicht: Schriften und alles andere sind an Bord. Lyrics brauchen Internet. Zu Hause ist das dein WLAN, unterwegs gibt es dein iPhone über die App weiter.</p></details>
+      <details><summary data-en="Which music services work?">Welche Musikdienste gehen?</summary>
+        <p data-en="Lyrics in time work with Apple Music through the iPhone app, and with Spotify if you have Spotify Premium. The buttons for pause and skip work with everything that plays over CarPlay.">Lyrics im Takt gehen mit Apple Music über die iPhone-App und mit Spotify, wenn du Spotify Premium hast. Die Tasten für Pause und Weiter gehen mit allem, was über CarPlay läuft.</p></details>
+      <details><summary data-en="What happens to my data?">Was passiert mit meinen Daten?</summary>
+        <p data-en="We don’t run a server and there’s no account. Your settings and designs live in your radio, drafts on your phone. Radio and phone talk directly over the radio’s Wi-Fi. Details are in the privacy notice.">Wir betreiben keinen Server, und es gibt kein Konto. Deine Einstellungen und Designs liegen in deinem Radio, Entwürfe in deinem Handy. Radio und Handy reden direkt miteinander, über das WLAN des Radios. Genaueres steht im Datenschutz.</p></details>
+      <details><summary data-en="Can I break my radio with it?">Kann ich mein Radio damit kaputt machen?</summary>
+        <p data-en="No. OneOfOne is a normal app and changes nothing in the radio’s system. If a screen ever fails to start, the radio falls back to the built-in one by itself. And the radio’s original home screen stays one tap away in the menu.">Nein. OneOfOne ist eine normale App und ändert nichts am System des Radios. Startet ein Bildschirm einmal nicht, fällt das Radio von selbst auf den eingebauten zurück. Und der ursprüngliche Startbildschirm des Radios bleibt im Menü einen Tipp entfernt.</p></details>
+      <details><summary data-en="I have an Android phone. Now what?">Ich habe ein Android-Handy. Und jetzt?</summary>
+        <p data-en="The radio app works without a phone too: all built-in designs, lyrics over Wi-Fi with Spotify, colours and widgets right on the radio. The phone app comes for iPhone first, an Android version is planned.">Die Radio-App geht auch ganz ohne Handy: alle mitgelieferten Designs, Lyrics im WLAN mit Spotify, Farben und Widgets direkt am Radio. Die Handy-App gibt es zuerst fürs iPhone, eine Android-Version ist geplant.</p></details>
+      <details><summary data-en="What does it cost?">Was kostet das?</summary>
+        <p data-en="Nothing. The radio app and the iPhone app are free.">Nichts. Radio-App und iPhone-App sind kostenlos.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="mitte">
+    <div>
+      <a class="logo" href="#oben"><svg aria-hidden="true"><use href="#zeichen"/></svg>OneOfOne</a>
+      <p data-en="Apple, iPhone and CarPlay are trademarks of Apple Inc. Android is a trademark of Google LLC. Spotify is a trademark of Spotify AB. Other names belong to their owners. OneOfOne is not affiliated with any of these companies.">Apple, iPhone und CarPlay sind Marken von Apple Inc. Android ist eine Marke von Google LLC. Spotify ist eine Marke von Spotify AB. Andere Namen gehören ihren Inhabern. OneOfOne ist mit keinem dieser Unternehmen verbunden.</p>
+    </div>
+    <nav aria-label="Rechtliches">
+      <a href="impressum.html" data-en="Legal notice">Impressum</a>
+      <a href="datenschutz.html" data-en="Privacy">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/site.js" defer></script>
+</body>
+</html>

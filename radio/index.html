@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OneOfOne fürs Radio laden</title>
+<meta name="description" content="Lädt OneOfOne direkt auf dein Android-Autoradio. Danach führt dich das Radio durch die Einrichtung.">
+<meta name="theme-color" content="#0A0807">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<!-- Diese Seite öffnet der Kunde im Browser seines Radios (1of1radio.de/radio).
+     Radio-Browser sind oft alt (Android 8, Chrome um 60): kein clamp, kein gap, kein inset, keine Blur-Filter, JS nur ES5.
+     Die APK liegt hier als oneofone.apk. Sie kommt nicht ins Git, sondern wird beim Hochladen hineinkopiert. -->
+<style>
+@font-face{font-family:Inter;font-weight:200;font-display:swap;src:url(../fonts/inter-200.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(../fonts/inter-400.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(../fonts/inter-500.woff2) format("woff2")}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#0A0807;color:#F4ECDE;font:400 18px/1.55 Inter,Roboto,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,p,ol{margin:0}
+.seite{max-width:1180px;margin:0 auto;padding:28px 40px 40px}
+.logo{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;font-size:20px;letter-spacing:-.04em}
+.logo svg{width:32px;height:32px;margin-right:10px}
+.oben{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;-webkit-box-align:center;-webkit-align-items:center;align-items:center}
+.sprache a{display:inline-block;padding:6px 12px;border-radius:16px;font-size:13px;font-weight:500;letter-spacing:.06em;color:rgba(244,236,222,.5)}
+.sprache a.an{background:#F4ECDE;color:#140E06}
+.haupt{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:start;-webkit-align-items:flex-start;align-items:flex-start;margin-top:44px}
+.links{-webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0;padding-right:56px}
+.rechts{width:440px;-webkit-flex-shrink:0;flex-shrink:0}
+.marke{font-size:13px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#F2A541}
+h1{margin-top:16px;font-weight:200;font-size:58px;line-height:1.04;letter-spacing:-.04em}
+.unter{margin-top:18px;color:rgba(244,236,222,.66);font-size:20px;max-width:30em}
+.laden{display:block;margin-top:34px;height:84px;line-height:84px;border-radius:42px;background:#F2A541;color:#140E06;font-size:24px;font-weight:500;text-align:center;letter-spacing:-.01em;max-width:460px;box-shadow:0 14px 44px -14px rgba(242,165,65,.6)}
+.laden:active{background:#F7B458}
+.laden svg{width:24px;height:24px;vertical-align:-4px;margin-right:12px}
+.klein{margin-top:14px;font-size:15px;color:rgba(244,236,222,.45)}
+.karte{background:#16120F;border-radius:24px;padding:28px 30px;box-shadow:inset 0 0 0 1px rgba(244,236,222,.08)}
+.karte h2{font-size:15px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,236,222,.5)}
+ol.schritte{list-style:none;padding:0;margin-top:14px;counter-reset:s}
+ol.schritte li{position:relative;padding:12px 0 12px 48px;border-top:1px solid rgba(244,236,222,.08);font-size:17px;color:rgba(244,236,222,.8)}
+ol.schritte li:first-child{border-top:0}
+ol.schritte li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:11px;width:32px;height:32px;line-height:32px;border-radius:16px;text-align:center;font-size:15px;font-weight:500;background:rgba(242,165,65,.14);color:#F2A541}
+ol.schritte b{font-weight:500;color:#F4ECDE}
+.usb{margin-top:20px;padding:18px 22px;border-radius:18px;background:rgba(244,236,222,.04);font-size:15.5px;color:rgba(244,236,222,.6)}
+.usb b{font-weight:500;color:#F4ECDE}
+.usb a{color:#F2A541}
+.handy{display:none;margin-top:28px;padding:18px 22px;border-radius:18px;background:rgba(242,165,65,.1);box-shadow:inset 0 0 0 1px rgba(242,165,65,.3);font-size:16px}
+.handy b{font-weight:500}
+.fuss{margin-top:40px;font-size:13px;color:rgba(244,236,222,.38)}
+.fuss a{margin-right:18px}
+/* Kleine Radios (1024×600) und Handys */
+@media (max-width:1100px){.seite{padding:20px 28px 28px}h1{font-size:46px}.rechts{width:400px}.links{padding-right:36px}.haupt{margin-top:30px}.laden{height:76px;line-height:76px;font-size:22px}}
+@media (max-width:820px){.haupt{display:block}.links{padding-right:0}.rechts{width:auto;margin-top:32px}h1{font-size:40px}.unter{font-size:18px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="zv" gradientUnits="userSpaceOnUse" x1="30" y1="28" x2="92" y2="94"><stop offset="0" stop-color="#FFE0AE"/><stop offset=".5" stop-color="#F2A541"/><stop offset="1" stop-color="#E06A2E"/></linearGradient><symbol id="zeichen" viewBox="24 24 72 72"><path d="M37 40V80M70 35L50 85M83 40V80" fill="none" stroke="url(#zv)" stroke-width="9.5" stroke-linecap="round"/></symbol></defs></svg>
+
+<div class="seite">
+  <div class="oben">
+    <a class="logo" href="../index.html"><svg aria-hidden="true"><use xlink:href="#zeichen" href="#zeichen"/></svg>OneOfOne</a>
+    <div class="sprache" role="group" aria-label="Sprache"><a href="#" id="de" class="an">DE</a><a href="#" id="en">EN</a></div>
+  </div>
+
+  <div class="haupt">
+    <div class="links">
+      <p class="marke" data-en="For your radio">Fürs Radio</p>
+      <h1 data-en="Put OneOfOne on this radio.">OneOfOne auf dieses Radio holen.</h1>
+      <p class="unter" data-en="Tap the button, install, open. Your radio then walks you through the rest. It takes about two minutes.">Knopf antippen, installieren, öffnen. Den Rest zeigt dir dann das Radio. Dauert rund zwei Minuten.</p>
+      <a class="laden" href="oneofone.apk" download="oneofone.apk" type="application/vnd.android.package-archive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Download OneOfOne">OneOfOne laden</span></a>
+      <p class="klein" data-en="Free. For Android radios from Android 8. Your radio stays as it is, OneOfOne only replaces the home screen.">Kostenlos. Für Android-Radios ab Android 8. Dein Radio bleibt, wie es ist, OneOfOne ersetzt nur den Startbildschirm.</p>
+      <div class="handy" id="handy"><b data-en="You’re on your phone.">Du bist am Handy.</b> <span data-en="This page is for the radio: type 1of1radio.de/radio into your radio’s browser. The app for your iPhone guides you step by step.">Diese Seite ist fürs Radio: Tipp am Radio im Browser 1of1radio.de/radio ein. Die App fürs iPhone führt dich Schritt für Schritt.</span></div>
+    </div>
+
+    <div class="rechts">
+      <div class="karte">
+        <h2 data-en="Then">Danach</h2>
+        <ol class="schritte">
+          <li data-en="&lt;b&gt;Open the file.&lt;/b&gt; It shows up at the bottom or under downloads."><b>Datei öffnen.</b> Sie erscheint unten oder unter Downloads.</li>
+          <li data-en="Android asks about &lt;b&gt;unknown apps&lt;/b&gt;: “Settings” → allow from this source → back. If “Install” doesn’t show up, tap the file again."><b>Unbekannte Apps</b> fragt Android: „Einstellungen“ → aus dieser Quelle zulassen → zurück. Kommt „Installieren“ nicht, die Datei nochmal antippen.</li>
+          <li data-en="&lt;b&gt;Install&lt;/b&gt;, then &lt;b&gt;Open&lt;/b&gt;."><b>Installieren</b>, dann <b>Öffnen</b>.</li>
+          <li data-en="The radio walks you through: &lt;b&gt;home screen&lt;/b&gt;, song info, CarPlay app.">Das Radio führt dich: <b>Startbildschirm</b>, Song-Infos, CarPlay-App.</li>
+          <li data-en="In the &lt;b&gt;OneOfOne app&lt;/b&gt; on your iPhone, scan the code on the radio. Done.">In der <b>OneOfOne-App</b> am iPhone den Code vom Radio scannen. Fertig.</li>
+        </ol>
+      </div>
+      <p class="usb" data-en="&lt;b&gt;No internet on the radio?&lt;/b&gt; Download the file on your computer (&lt;a href=&quot;oneofone.apk&quot; download&gt;oneofone.apk&lt;/a&gt;), copy it to a USB stick, plug it in and open it in the radio’s file manager."><b>Kein Internet am Radio?</b> Datei am Computer laden (<a href="oneofone.apk" download>oneofone.apk</a>), auf einen USB-Stick kopieren, einstecken und im Dateimanager des Radios öffnen.</p>
+    </div>
+  </div>
+
+  <p class="fuss"><a href="../impressum.html" data-en="Legal notice">Impressum</a><a href="../datenschutz.html" data-en="Privacy">Datenschutz</a></p>
+</div>
+
+<script>
+(function () {
+  // ES5, läuft auch in alten Radio-Browsern
+  var de = {}, teile = document.querySelectorAll('[data-en]'), i;
+  for (i = 0; i < teile.length; i++) de[i] = teile[i].innerHTML;
+  function setze(sp) {
+    for (var j = 0; j < teile.length; j++) teile[j].innerHTML = sp === 'en' ? teile[j].getAttribute('data-en') : de[j];
+    document.documentElement.lang = sp;
+    document.getElementById('de').className = sp === 'de' ? 'an' : '';
+    document.getElementById('en').className = sp === 'en' ? 'an' : '';
+    document.title = sp === 'en' ? 'Get OneOfOne for your radio' : 'OneOfOne fürs Radio laden';
+  }
+  document.getElementById('de').onclick = function (e) { e.preventDefault(); setze('de'); };
+  document.getElementById('en').onclick = function (e) { e.preventDefault(); setze('en'); };
+  var l = (navigator.language || navigator.userLanguage || 'de').toLowerCase();
+  if (l.indexOf('de') !== 0) setze('en');
+  // Am iPhone oder iPad gibt es hier nichts zu laden
+  var ua = navigator.userAgent || '';
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document)) document.getElementById('handy').style.display = 'block';
+})();
+</script>
+</body>
+</html>
