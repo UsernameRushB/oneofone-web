@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lyrics einrichten · OneOfOne</title>
+<meta name="description" content="Öffnet OneOfOne auf deinem iPhone und richtet Lyrics fürs Radio ein.">
+<meta name="theme-color" content="#0A0807">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<!-- Ziel des QR-Codes unter „Lyrics einrichten“ am Radio (ab Oberfläche 32). Vorher zeigte der Code direkt auf oneofone://lyrics,
+     ohne die App meldete die iPhone-Kamera dann „Keine nutzbaren Daten gefunden“ (Test auf einem fremden Radio, 15.12.2026).
+     Die Seite öffnet die App nicht von selbst: Ohne App zeigt Safari sonst eine Fehlermeldung. Wird am iPhone gelesen, ES5 reicht trotzdem. -->
+<style>
+@font-face{font-family:Inter;font-weight:200;font-display:swap;src:url(../fonts/inter-200.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(../fonts/inter-400.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(../fonts/inter-500.woff2) format("woff2")}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#0A0807;color:#F4ECDE;font:400 18px/1.55 Inter,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,p{margin:0}
+.seite{max-width:560px;margin:0 auto;padding:24px 24px 40px}
+.oben{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;font-size:20px;letter-spacing:-.04em}
+.logo svg{width:32px;height:32px;margin-right:10px}
+.sprache a{display:inline-block;padding:6px 12px;border-radius:16px;font-size:13px;font-weight:500;letter-spacing:.06em;color:rgba(244,236,222,.5)}
+.sprache a.an{background:#F4ECDE;color:#140E06}
+.marke{margin-top:48px;font-size:13px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#F2A541}
+h1{margin-top:14px;font-weight:200;font-size:42px;line-height:1.08;letter-spacing:-.04em}
+.unter{margin-top:16px;color:rgba(244,236,222,.66);font-size:18px}
+.knopf{display:block;margin-top:32px;height:68px;line-height:68px;border-radius:34px;background:#F2A541;color:#140E06;font-size:21px;font-weight:500;text-align:center}
+.knopf:active{background:#F7B458}
+.karte{margin-top:28px;padding:20px 22px;border-radius:20px;background:#16120F;box-shadow:inset 0 0 0 1px rgba(244,236,222,.08);font-size:16px;color:rgba(244,236,222,.72)}
+.karte b{font-weight:500;color:#F4ECDE}
+.karte a{color:#F2A541}
+.fuss{margin-top:40px;font-size:13px;color:rgba(244,236,222,.38)}
+.fuss a{margin-right:18px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="zv" gradientUnits="userSpaceOnUse" x1="30" y1="28" x2="92" y2="94"><stop offset="0" stop-color="#FFE0AE"/><stop offset=".5" stop-color="#F2A541"/><stop offset="1" stop-color="#E06A2E"/></linearGradient><symbol id="zeichen" viewBox="24 24 72 72"><path d="M37 40V80M70 35L50 85M83 40V80" fill="none" stroke="url(#zv)" stroke-width="9.5" stroke-linecap="round"/></symbol></defs></svg>
+
+<div class="seite">
+  <div class="oben">
+    <a class="logo" href="../index.html"><svg aria-hidden="true"><use xlink:href="#zeichen" href="#zeichen"/></svg>OneOfOne</a>
+    <div class="sprache" role="group" aria-label="Sprache"><a href="#" id="de" class="an">DE</a><a href="#" id="en">EN</a></div>
+  </div>
+
+  <p class="marke" data-en="Lyrics">Lyrics</p>
+  <h1 data-en="Set up lyrics for your radio.">Lyrics fürs Radio einrichten.</h1>
+  <p class="unter" data-en="Your iPhone tells the radio which song is playing. Open OneOfOne, pick your music app, done. It takes a minute.">Dein iPhone sagt dem Radio, welcher Song läuft. OneOfOne öffnen, Musik-App wählen, fertig. Dauert eine Minute.</p>
+
+  <a class="knopf" href="oneofone://lyrics" data-en="Open OneOfOne">OneOfOne öffnen</a>
+
+  <div class="karte" id="ohneApp">
+    <b data-en="No OneOfOne on this iPhone yet?">Noch kein OneOfOne auf diesem iPhone?</b>
+    <span id="laden" data-en="The iPhone app is coming to the App Store soon.">Die iPhone-App kommt bald in den App Store.</span>
+  </div>
+
+  <p class="fuss"><a href="../impressum.html" data-en="Legal notice">Impressum</a><a href="../datenschutz.html" data-en="Privacy">Datenschutz</a></p>
+</div>
+
+<script>
+(function () {
+  // Sobald die iPhone-App im App Store ist: Adresse hier eintragen (wie LINKS.ios in js/site.js)
+  var APP_STORE = '';
+  if (APP_STORE) {
+    var l = document.getElementById('laden');
+    l.setAttribute('data-en', '<a href="' + APP_STORE + '">Get it in the App Store</a>, then come back here.');
+    l.innerHTML = '<a href="' + APP_STORE + '">Im App Store laden</a>, dann hierher zurück.';
+  }
+  var de = {}, teile = document.querySelectorAll('[data-en]'), i;
+  for (i = 0; i < teile.length; i++) de[i] = teile[i].innerHTML;
+  function setze(sp) {
+    for (var j = 0; j < teile.length; j++) teile[j].innerHTML = sp === 'en' ? teile[j].getAttribute('data-en') : de[j];
+    document.documentElement.lang = sp;
+    document.getElementById('de').className = sp === 'de' ? 'an' : '';
+    document.getElementById('en').className = sp === 'en' ? 'an' : '';
+    document.title = sp === 'en' ? 'Set up lyrics · OneOfOne' : 'Lyrics einrichten · OneOfOne';
+  }
+  document.getElementById('de').onclick = function (e) { e.preventDefault(); setze('de'); };
+  document.getElementById('en').onclick = function (e) { e.preventDefault(); setze('en'); };
+  var sp = (navigator.language || 'de').toLowerCase();
+  if (sp.indexOf('de') !== 0) setze('en');
+})();
+</script>
+</body>
+</html>
