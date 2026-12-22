@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0A0807">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../img/symbol-180.png">
-<link rel="stylesheet" href="../css/site.css?v=9">
+<link rel="stylesheet" href="../css/site.css?v=12">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="zv" gradientUnits="userSpaceOnUse" x1="30" y1="28" x2="92" y2="94"><stop offset="0" stop-color="#FFE0AE"/><stop offset=".5" stop-color="#F2A541"/><stop offset="1" stop-color="#E06A2E"/></linearGradient><symbol id="zeichen" viewBox="24 24 72 72"><path d="M37 40V80M70 35L50 85M83 40V80" fill="none" stroke="url(#zv)" stroke-width="9.5" stroke-linecap="round"/></symbol></defs></svg>
@@ -73,11 +73,15 @@
   <li data-en="Tick “Connects” and choose “Run Immediately”, then “Next”.">„Verbindet“ anhaken, „Sofort ausführen“ wählen, dann „Weiter“.</li>
   <li data-en="Type “OneOfOne” in the search field and tap &lt;b&gt;Connect to Radio&lt;/b&gt;. Done.">Im Suchfeld „OneOfOne“ eingeben und <b>Mit Radio verbinden</b> antippen. Fertig.</li>
 </ol>
-<figure class="video">
+<figure class="video" data-video="auto-verbinden">
   <video autoplay muted loop playsinline preload="metadata" width="720" height="1280" poster="video/auto-verbinden-de.jpg" data-de-src="video/auto-verbinden-de.mp4" data-en-src="video/auto-verbinden-en.mp4" data-de-poster="video/auto-verbinden-de.jpg" data-en-poster="video/auto-verbinden-en.jpg" aria-label="Video: Automatisch verbinden einrichten, Schritt für Schritt" data-en-label="Video: setting up automatic connection, step by step">
     <source src="video/auto-verbinden-de.mp4" type="video/mp4">
   </video>
-  <figcaption data-en="Tap the video to pause it.">Tippe aufs Video, um es anzuhalten.</figcaption>
+  <figcaption class="video-text" hidden>
+    <div class="video-kopf"><span class="video-wo"></span><button type="button" class="video-pause" aria-label="Anhalten" data-de-an="Anhalten" data-en-an="Pause" data-de-aus="Weiter" data-en-aus="Play"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9"/><path class="i-play" d="M5.5 3.2l7 4.8-7 4.8z"/></svg></button></div>
+    <p class="video-was"></p>
+    <div class="video-schritte"></div>
+  </figcaption>
 </figure>
 <p class="hinweis" data-en="The same guide is in the app under Settings → Radio → Connect automatically. Without the automation the app still connects by itself once you’ve driven a little way, if location is set to “Always”.">Die Anleitung steht auch in der App unter Einstellungen → Radio → Automatisch verbinden. Ohne Automation verbindet sich die App trotzdem von selbst, sobald du ein Stück gefahren bist, wenn der Standort auf „Immer“ steht.</p>
 
@@ -122,6 +126,7 @@
 <footer><div class="mitte"><div><a class="logo" href="../index.html"><svg aria-hidden="true"><use href="#zeichen"/></svg>OneOfOne</a></div>
 <nav aria-label="Rechtliches" data-en-label="Legal"><a href="../impressum.html" data-en="Legal notice">Impressum</a><a href="../datenschutz.html" data-en="Privacy">Datenschutz</a></nav></div></footer>
 
+<script src="video/untertitel.js"></script>
 <script>
 /* Sprache wie auf der Startseite: Deutsch im HTML, Englisch in data-en. Wahl aus ?lang=, dem Speicher oder dem Browser. */
 (function () {
@@ -129,12 +134,60 @@
   alle('[data-en]').forEach(function (el) { el.setAttribute('data-de', el.innerHTML); });
   alle('[data-en-label]').forEach(function (el) { el.setAttribute('data-de-label', el.getAttribute('aria-label')); });
   var titel = { de: 'Hilfe – OneOfOne', en: 'Help – OneOfOne' };
-  /* Video: läuft stumm in Schleife, Antippen hält an. Wer weniger Bewegung will, startet es selbst. */
+  /* Video: läuft stumm in Schleife, Antippen hält an. Untertitel stehen als Text darunter (video/untertitel.js),
+     die Striche springen zu einem Schritt. Wer weniger Bewegung will, startet es selbst. */
   var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  alle('video[data-de-src]').forEach(function (v) {
+  var sprache = 'de';
+  var videos = alle('figure[data-video]').map(function (fig) {
+    var v = fig.querySelector('video'), text = fig.querySelector('.video-text');
+    var wo = fig.querySelector('.video-wo'), was = fig.querySelector('.video-was'), leiste = fig.querySelector('.video-schritte');
+    var knopf = fig.querySelector('.video-pause');
+    var alleUt = window.HILFE_VIDEO || null, striche = [], jetzt = -1, laeuft = false;
     v.setAttribute('data-jetzt', v.getAttribute('data-de-src'));
-    if (ruhig) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; return; }
-    v.onclick = function () { if (v.paused) v.play(); else v.pause(); };
+    if (ruhig) { v.removeAttribute('autoplay'); v.pause(); }
+    function liste() { return alleUt ? alleUt[sprache] || alleUt.de : null; }
+    function bauen() {
+      var l = liste();
+      leiste.innerHTML = ''; striche = []; jetzt = -1;
+      if (!l) { text.hidden = true; return; }
+      text.hidden = false;
+      l.forEach(function (u, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'video-strich';
+        b.style.webkitFlexGrow = b.style.flexGrow = String(u[1] - u[0]);
+        b.setAttribute('aria-label', (sprache === 'en' ? 'Step ' : 'Schritt ') + (i + 1) + ': ' + u[3]);
+        b.innerHTML = '<i></i>';
+        b.onclick = function () { v.currentTime = u[0] + 0.01; zeige(); if (v.paused && !ruhig) v.play(); };
+        leiste.appendChild(b); striche.push(b.firstChild);
+      });
+      zeige();
+    }
+    function zeige() {
+      var l = liste(); if (!l) return;
+      var t = v.currentTime || 0, n = 0;
+      while (n < l.length - 1 && t >= l[n + 1][0]) n++;
+      if (n !== jetzt) {
+        jetzt = n; wo.textContent = l[n][2]; was.textContent = l[n][3];
+        was.className = 'video-was'; void was.offsetWidth; was.className = 'video-was neu';
+      }
+      for (var i = 0; i < striche.length; i++) {
+        var f = i < n ? 1 : i > n ? 0 : Math.min(1, Math.max(0, (t - l[i][0]) / (l[i][1] - l[i][0])));
+        striche[i].style.webkitTransform = striche[i].style.transform = 'scaleX(' + f.toFixed(3) + ')';
+      }
+    }
+    function takt() { zeige(); if (laeuft) (window.requestAnimationFrame || setTimeout)(takt, 16); }
+    function knopfZeigen() {
+      var aus = v.paused;
+      fig.className = aus ? 'video angehalten' : 'video';
+      knopf.setAttribute('aria-label', knopf.getAttribute('data-' + sprache + (aus ? '-aus' : '-an')));
+    }
+    v.addEventListener('play', function () { knopfZeigen(); if (!laeuft) { laeuft = true; takt(); } });
+    v.addEventListener('pause', function () { laeuft = false; knopfZeigen(); zeige(); });
+    v.addEventListener('seeked', zeige);
+    function umschalten() { if (v.paused) v.play(); else v.pause(); }
+    v.onclick = umschalten; knopf.onclick = umschalten;
+    knopfZeigen();
+    return { v: v, bauen: bauen, knopfZeigen: knopfZeigen };
   });
   function setze(s, merken) {
     s = s === 'en' ? 'en' : 'de';
@@ -143,14 +196,17 @@
     alle('[data-en]').forEach(function (el) { el.innerHTML = el.getAttribute('data-' + s); });
     alle('[data-en-label]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-' + s + '-label')); });
     alle('[data-sprache]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-sprache') === s)); });
-    alle('video[data-de-src]').forEach(function (v) {
-      var quelle = v.getAttribute('data-' + s + '-src');
-      if (v.getAttribute('data-jetzt') === quelle) return;
-      v.setAttribute('data-jetzt', quelle);
-      v.poster = v.getAttribute('data-' + s + '-poster');
-      v.src = quelle;
-      v.load();
-      if (!ruhig) { var p = v.play(); if (p && p.catch) p.catch(function () { /* Autoplay gesperrt: Poster bleibt */ }); }
+    sprache = s;
+    videos.forEach(function (x) {
+      var v = x.v, quelle = v.getAttribute('data-' + s + '-src');
+      if (v.getAttribute('data-jetzt') !== quelle) {
+        v.setAttribute('data-jetzt', quelle);
+        v.poster = v.getAttribute('data-' + s + '-poster');
+        v.src = quelle;
+        v.load();
+        if (!ruhig) { var p = v.play(); if (p && p.catch) p.catch(function () { /* Autoplay gesperrt: Poster bleibt */ }); }
+      }
+      x.bauen(); x.knopfZeigen();
     });
     if (merken) { try { localStorage.setItem('sprache', s); } catch (e) { /* privates Fenster */ } }
   }

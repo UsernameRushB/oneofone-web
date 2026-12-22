@@ -210,10 +210,29 @@ footer p{max-width:60em;margin-top:16px}
 .schrittliste li::before{content:counter(s);position:absolute;left:0;top:17px;width:26px;height:26px;border-radius:13px;box-shadow:inset 0 0 0 1px var(--linie2);font:500 12.5px/26px Inter,sans-serif;text-align:center;color:var(--akzent)}
 .punkte li::before{content:"";position:absolute;left:10px;top:27px;width:6px;height:6px;border-radius:3px;background:var(--akzent)}
 .hinweis{margin-top:20px;padding:16px 20px;border-radius:10px;background:var(--karte);box-shadow:inset 0 0 0 1px var(--linie);font-size:15.5px}
-/* Video in der Hilfe: hochkant, stumm in Schleife, nie breiter als ein Handy */
-.hilfe .video{margin:28px auto 0;max-width:340px}
-.hilfe .video video{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--linie);background:var(--grund);cursor:pointer}
-.hilfe .video figcaption{margin-top:10px;text-align:center;color:var(--text3);font-size:13.5px}
+/* Video in der Hilfe: hochkant, stumm in Schleife, nie breiter als ein Handy. Untertitel als Text darunter. */
+.hilfe .video{margin:32px auto 0;max-width:320px;border:1px solid var(--linie);border-radius:20px;background:var(--karte);overflow:hidden}
+.hilfe .video video{display:block;width:100%;height:auto;background:var(--grund);cursor:pointer}
+.hilfe .video-text{padding:18px 20px 20px;border-top:1px solid var(--linie)}
+.hilfe .video-kopf{display:flex;align-items:center;justify-content:space-between;min-height:28px}
+.hilfe .video-wo{font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--akzent)}
+.hilfe .video-pause{width:28px;height:28px;margin-right:-6px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text2)}
+.hilfe .video-pause:hover{color:var(--text)}
+.hilfe .video-pause svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hilfe .video-pause .i-play{display:none;fill:currentColor;stroke-width:1.2}
+.hilfe .video.angehalten .i-pause{display:none}
+.hilfe .video.angehalten .i-play{display:inline}
+.hilfe .video-was{margin-top:6px;min-height:3.1em;font-size:17px;line-height:1.45;color:var(--text);letter-spacing:-.01em}
+.hilfe .video-was.neu{-webkit-animation:videoText .45s ease-out;animation:videoText .45s ease-out}
+@-webkit-keyframes videoText{from{opacity:0;-webkit-transform:translateY(4px)}to{opacity:1;-webkit-transform:none}}
+@keyframes videoText{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hilfe .video-schritte{display:flex;margin:16px -2px 0}
+.hilfe .video-strich{-webkit-flex:1 1 0;flex:1 1 0;height:20px;margin:0 2px;position:relative}
+.hilfe .video-strich::before,.hilfe .video-strich i{content:"";position:absolute;left:0;right:0;top:9px;height:2px;border-radius:1px;background:var(--linie2)}
+.hilfe .video-strich i{background:var(--akzent);-webkit-transform:scaleX(0);transform:scaleX(0);-webkit-transform-origin:0 50%;transform-origin:0 50%}
+.hilfe .video-strich:hover::before{background:rgba(244,236,222,.32)}
+@media (min-width:600px) and (max-height:860px){.hilfe .video{max-width:280px}}
+@media (prefers-reduced-motion:reduce){.hilfe .video-was.neu{-webkit-animation:none;animation:none}}
 .hilfe .fragen{margin-top:24px}
 .hilfe .fragen summary{font-size:18px}
 .hilfe .fragen p{margin-top:0;font-size:15.5px}
