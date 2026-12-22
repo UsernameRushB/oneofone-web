@@ -196,3 +196,21 @@ footer p{max-width:60em;margin-top:16px}
   html{scroll-behavior:auto}
   .schirm img,.hschirm img,.schirm iframe{transition:none}
 }
+
+/* Hilfe: dieselbe ruhige Textseite, dazu Inhalt, Schritte mit Nummern und Hinweise */
+.hilfe .einleitung{font-size:19px;color:var(--text2);margin-top:20px;max-width:32em}
+.hilfe h2{font-weight:200;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.04em;line-height:1.1;margin-top:88px;scroll-margin-top:88px}
+.hilfe b{color:var(--text);font-weight:500}
+.inhalt{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:40px;padding-top:20px;border-top:1px solid var(--linie);font-size:14.5px;color:var(--text2)}
+.inhalt a{border:0}
+.inhalt a:hover{color:var(--text)}
+.schrittliste,.punkte{list-style:none;padding:0;margin-top:24px;border-top:1px solid var(--linie);counter-reset:s}
+.schrittliste li,.punkte li{position:relative;padding:16px 0 16px 44px;border-bottom:1px solid var(--linie);color:var(--text2);line-height:1.6}
+.schrittliste li{counter-increment:s}
+.schrittliste li::before{content:counter(s);position:absolute;left:0;top:17px;width:26px;height:26px;border-radius:13px;box-shadow:inset 0 0 0 1px var(--linie2);font:500 12.5px/26px Inter,sans-serif;text-align:center;color:var(--akzent)}
+.punkte li::before{content:"";position:absolute;left:10px;top:27px;width:6px;height:6px;border-radius:3px;background:var(--akzent)}
+.hinweis{margin-top:20px;padding:16px 20px;border-radius:10px;background:var(--karte);box-shadow:inset 0 0 0 1px var(--linie);font-size:15.5px}
+.hilfe .fragen{margin-top:24px}
+.hilfe .fragen summary{font-size:18px}
+.hilfe .fragen p{margin-top:0;font-size:15.5px}
+@media (max-width:980px){.hilfe h2{margin-top:64px}}
