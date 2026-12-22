@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0A0807">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../img/symbol-180.png">
-<link rel="stylesheet" href="../css/site.css?v=8">
+<link rel="stylesheet" href="../css/site.css?v=9">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="zv" gradientUnits="userSpaceOnUse" x1="30" y1="28" x2="92" y2="94"><stop offset="0" stop-color="#FFE0AE"/><stop offset=".5" stop-color="#F2A541"/><stop offset="1" stop-color="#E06A2E"/></linearGradient><symbol id="zeichen" viewBox="24 24 72 72"><path d="M37 40V80M70 35L50 85M83 40V80" fill="none" stroke="url(#zv)" stroke-width="9.5" stroke-linecap="round"/></symbol></defs></svg>
@@ -70,9 +70,15 @@
 <p data-en="So you don’t have to open the app every time: set up an automation in the Shortcuts app once. It runs as soon as CarPlay connects.">Damit du die App nicht jedes Mal öffnen musst: einmal eine Automation in der Kurzbefehle-App anlegen. Sie läuft, sobald CarPlay verbunden ist.</p>
 <ol class="schrittliste">
   <li data-en="Open the &lt;b&gt;Shortcuts&lt;/b&gt; app → “Automation” → “+” → &lt;b&gt;CarPlay&lt;/b&gt;.">Die App <b>Kurzbefehle</b> öffnen → „Automation“ → „+“ → <b>CarPlay</b>.</li>
-  <li data-en="Tick “Connects” and choose “Run immediately”, then “Next”.">„Verbindet“ anhaken, „Sofort ausführen“ wählen, dann „Weiter“.</li>
+  <li data-en="Tick “Connects” and choose “Run Immediately”, then “Next”.">„Verbindet“ anhaken, „Sofort ausführen“ wählen, dann „Weiter“.</li>
   <li data-en="Type “OneOfOne” in the search field and tap &lt;b&gt;Connect to Radio&lt;/b&gt;. Done.">Im Suchfeld „OneOfOne“ eingeben und <b>Mit Radio verbinden</b> antippen. Fertig.</li>
 </ol>
+<figure class="video">
+  <video autoplay muted loop playsinline preload="metadata" width="720" height="1280" poster="video/auto-verbinden-de.jpg" data-de-src="video/auto-verbinden-de.mp4" data-en-src="video/auto-verbinden-en.mp4" data-de-poster="video/auto-verbinden-de.jpg" data-en-poster="video/auto-verbinden-en.jpg" aria-label="Video: Automatisch verbinden einrichten, Schritt für Schritt" data-en-label="Video: setting up automatic connection, step by step">
+    <source src="video/auto-verbinden-de.mp4" type="video/mp4">
+  </video>
+  <figcaption data-en="Tap the video to pause it.">Tippe aufs Video, um es anzuhalten.</figcaption>
+</figure>
 <p class="hinweis" data-en="The same guide is in the app under Settings → Radio → Connect automatically. Without the automation the app still connects by itself once you’ve driven a little way, if location is set to “Always”.">Die Anleitung steht auch in der App unter Einstellungen → Radio → Automatisch verbinden. Ohne Automation verbindet sich die App trotzdem von selbst, sobald du ein Stück gefahren bist, wenn der Standort auf „Immer“ steht.</p>
 
 <h2 id="lyrics" data-en="Lyrics">Lyrics</h2>
@@ -123,6 +129,13 @@
   alle('[data-en]').forEach(function (el) { el.setAttribute('data-de', el.innerHTML); });
   alle('[data-en-label]').forEach(function (el) { el.setAttribute('data-de-label', el.getAttribute('aria-label')); });
   var titel = { de: 'Hilfe – OneOfOne', en: 'Help – OneOfOne' };
+  /* Video: läuft stumm in Schleife, Antippen hält an. Wer weniger Bewegung will, startet es selbst. */
+  var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  alle('video[data-de-src]').forEach(function (v) {
+    v.setAttribute('data-jetzt', v.getAttribute('data-de-src'));
+    if (ruhig) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; return; }
+    v.onclick = function () { if (v.paused) v.play(); else v.pause(); };
+  });
   function setze(s, merken) {
     s = s === 'en' ? 'en' : 'de';
     document.documentElement.lang = s;
@@ -130,6 +143,15 @@
     alle('[data-en]').forEach(function (el) { el.innerHTML = el.getAttribute('data-' + s); });
     alle('[data-en-label]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-' + s + '-label')); });
     alle('[data-sprache]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-sprache') === s)); });
+    alle('video[data-de-src]').forEach(function (v) {
+      var quelle = v.getAttribute('data-' + s + '-src');
+      if (v.getAttribute('data-jetzt') === quelle) return;
+      v.setAttribute('data-jetzt', quelle);
+      v.poster = v.getAttribute('data-' + s + '-poster');
+      v.src = quelle;
+      v.load();
+      if (!ruhig) { var p = v.play(); if (p && p.catch) p.catch(function () { /* Autoplay gesperrt: Poster bleibt */ }); }
+    });
     if (merken) { try { localStorage.setItem('sprache', s); } catch (e) { /* privates Fenster */ } }
   }
   var wunsch = (location.search.match(/[?&]lang=(de|en)/) || [])[1];

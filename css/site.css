@@ -210,6 +210,10 @@ footer p{max-width:60em;margin-top:16px}
 .schrittliste li::before{content:counter(s);position:absolute;left:0;top:17px;width:26px;height:26px;border-radius:13px;box-shadow:inset 0 0 0 1px var(--linie2);font:500 12.5px/26px Inter,sans-serif;text-align:center;color:var(--akzent)}
 .punkte li::before{content:"";position:absolute;left:10px;top:27px;width:6px;height:6px;border-radius:3px;background:var(--akzent)}
 .hinweis{margin-top:20px;padding:16px 20px;border-radius:10px;background:var(--karte);box-shadow:inset 0 0 0 1px var(--linie);font-size:15.5px}
+/* Video in der Hilfe: hochkant, stumm in Schleife, nie breiter als ein Handy */
+.hilfe .video{margin:28px auto 0;max-width:340px}
+.hilfe .video video{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--linie);background:var(--grund);cursor:pointer}
+.hilfe .video figcaption{margin-top:10px;text-align:center;color:var(--text3);font-size:13.5px}
 .hilfe .fragen{margin-top:24px}
 .hilfe .fragen summary{font-size:18px}
 .hilfe .fragen p{margin-top:0;font-size:15.5px}
