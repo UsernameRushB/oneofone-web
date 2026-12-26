@@ -16,6 +16,8 @@
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
 html.ov,body.ov{background:transparent}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;transition:transform .1s,opacity .1s}
+/* Alte WebViews (vor Chrome 83) malen nach dem Antippen einen gelben Kasten um den Knopf. Nur wer mit Tasten oder Drehknopf bedient, braucht ihn */
+html:not(.tasten) :focus{outline:none}
 button:active{transform:scale(.96);opacity:.85}
 .hidden{display:none!important}
 .stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden}
@@ -211,7 +213,6 @@ input.txt{width:100%;height:64px;border-radius:16px;border:0;background:var(--ca
 .qa img{width:38px;height:38px}
 .w-nav .qa{width:46px}
 .w-nav .qa img{width:28px;height:28px}
-.oben-belegt #setupPill,.oben-belegt #dateWarn{top:86px!important}
 .seg{display:flex;background:var(--card);border-radius:14px;padding:4px}
 .seg button{flex:1;height:52px;border-radius:11px;font-size:17px;font-weight:500;color:var(--sec)}
 .seg button+button{margin-left:4px}
@@ -340,7 +341,7 @@ input.hue::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;b
 </div>
 
 <script>
-window.UI_N = 35;
+window.UI_N = 36;
 (function () {
 'use strict';
 
@@ -730,6 +731,8 @@ function aufwachen(test) {
   ruhigBis = jetzt + 3000; lastBt = false; btWeg = 0;   // „iPhone verbunden“ erst nach dem Start-Klang
   cpAutoAb = on('autoCarplay', '1') ? performance.now() + 2500 : 0;
 }
+document.addEventListener('keydown', function () { document.documentElement.classList.add('tasten'); }, true);   // Rahmen um den gewählten Knopf nur bei Tasten
+document.addEventListener('touchstart', function () { document.documentElement.classList.remove('tasten'); }, true);
 document.addEventListener('touchstart', function () { cpAutoAb = 0; }, true);   // selbst getippt: kein CarPlay von selbst
 function cpAutoTick(s) {
   var seit = performance.now() - cpAutoAb;
@@ -1676,13 +1679,38 @@ window.__tachoInfo = function () { return JSON.stringify({ an: !!TACHO.takt, mit
 window.__tachoQuelle = function (f) { TACHO.quelle = f || null; TACHO.mess = []; TACHO.mitZeit = !!f; };
 
 var homeFehler = '';
+// Einrichtungs-Pille und Datums-Warnung (ab Oberfläche 36): oben in die Mitte, sonst dorthin, wo wirklich nichts steht. Vorher lag sie bei
+// Bernstein und Aurora auf dem Datum. Solange ihr Platz frei ist, bleibt sie liegen und springt nicht.
+var PILLE_ORT = null, pilleFuer = null;
+function pilleSetzen() {
+  var p = $('setupPill').offsetWidth ? $('setupPill') : $('dateWarn'), b = p.offsetWidth, m = $('main'), W = m.offsetWidth;
+  if (!b || !W) return;
+  if (pilleFuer !== DESIGN) { pilleFuer = DESIGN; PILLE_ORT = null; }
+  var k = m.getBoundingClientRect().width / W, voll = [], i, d, h = p.offsetHeight;
+  Array.prototype.forEach.call($('home').querySelectorAll('.wbox:not(.hidden) *, .lyr text'), function (el) {
+    var t = false; for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /\S/.test(n.nodeValue)) t = true;
+    if (!t && el.tagName !== 'BUTTON' && el.tagName !== 'svg' && el.tagName !== 'canvas') return;
+    var r = el.getBoundingClientRect(); if (r.width && r.height) voll.push([r.left / k, r.top / k, r.right / k, r.bottom / k]);
+  });
+  var frei = function (o) {
+    if (o[0] - b / 2 < 16 || o[0] + b / 2 > W - 16) return false;
+    return !voll.some(function (r) { return r[0] < o[0] + b / 2 + 14 && r[2] > o[0] - b / 2 - 14 && r[1] < o[1] + h + 4 && r[3] > o[1] - 4; });
+  };
+  var orte = obenBelegt ? [[W / 2, 86], [W / 2, 20]] : [[W / 2, 20], [W / 2, 86]];
+  for (i = 0, d = 10; d < W / 2; d += 10) orte.push([W / 2 - d, 25], [W / 2 + d, 25]);   // neben dem Text, auf seiner Höhe
+  if (PILLE_ORT) orte.unshift(PILLE_ORT);
+  PILLE_ORT = null;
+  for (i = 0; i < orte.length && !PILLE_ORT; i++) if (frei(orte[i])) PILLE_ORT = orte[i];
+  var o = PILLE_ORT || [W / 2, obenBelegt ? 86 : 20];
+  p.style.left = Math.round(o[0]) + 'px'; p.style.top = o[1] + 'px';
+}
 function mainLoop() {
   var s = poll(); if (!s) return;
   clock();
   // Zündung an, während der Startbildschirm vorne ist: gleich abholen. Vorher wartete der Start bis zum nächsten Home und kam dann (18.11.2026)
   if (s.start && s.vorn !== false) aufwachen();
   cpAutoTick(s);
-  try { renderHome(); homeFehler = ''; } catch (e) { if (String(e) !== homeFehler) { homeFehler = String(e); A.cmd('log', 'Startbildschirm: ' + e); } }
+  try { renderHome(); pilleSetzen(); homeFehler = ''; } catch (e) { if (String(e) !== homeFehler) { homeFehler = String(e); A.cmd('log', 'Startbildschirm: ' + e); } }
   if (EBENEN_DYN.length) try { tachoAusStand(s); tachoStart(); ebenenTick(ebenenDaten(mitTacho(s))); } catch (e) { EBENEN_DYN = []; A.cmd('log', 'Ebenen: ' + e); }
   if (sheetRefresh) sheetRefresh();
   checkNight(s);
@@ -2461,9 +2489,11 @@ var EIGENE = [], LIVE = null, liveT = null, messT = null;
 /* Ein eigenes Design darf den Startbildschirm nie lahmlegen (Regel 1), zwei Netze:
    - Es wirft beim Zeichnen einen Fehler (designKaputt): sofort das Original, bis zum Neuladen oder bis man es wieder wählt.
    - Es reißt die ganze Seite mit (Absturz, Speicher): Pref eProbe „kennung|versuche“ zählt Starts, die keine 15 s überstanden haben.
-     Beim dritten läuft das Original. Sonst hielte der Wächter der App die Oberfläche für kaputt, und die eingebaute zeigt dasselbe Design. */
+     Beim dritten läuft das Original. Sonst hielte der Wächter der App die Oberfläche für kaputt, und die eingebaute zeigt dasselbe Design.
+     Ab Oberfläche 36 mit App 5.20 „kennung|versuche|hochfahren|neustarts“: Ging dazwischen das ganze Radio aus (Strom weg, Boot-Zähler anders),
+     war es nicht das Design, die Zählung fängt neu an. Erst nach vier solchen Starts hintereinander sperrt es auch das, falls das Design das Radio umwirft. */
 var KAPUTT = {}, probeT = null, liveNeu = false;
-function designGesperrt(id) { var p = pref('eProbe', '').split('|'); return !!KAPUTT[id] || (p[0] === id && +p[1] >= 2); }
+function designGesperrt(id) { var p = pref('eProbe', '').split('|'); return !!KAPUTT[id] || (p[0] === id && (+p[1] >= 2 || +p[3] >= 3)); }
 function designKaputt(e) {
   if (liveNeu || DESIGN === ORIGINAL) throw e;   // Live-Vorschau meldet den Fehler ans Handy, beim Original greift der Wächter der App
   var id = DESIGN.id;
@@ -2476,8 +2506,10 @@ function designKaputt(e) {
 function probeStart() {
   clearTimeout(probeT); probeT = null;
   if (ROLE === 'overlay' || LIVE || DESIGN.id.indexOf('e-') !== 0) return;
-  var p = pref('eProbe', '').split('|');
-  setPref('eProbe', DESIGN.id + '|' + ((p[0] === DESIGN.id && +p[1] || 0) + 1));
+  var p = pref('eProbe', '').split('|'), gleich = p[0] === DESIGN.id, boot = '';
+  try { boot = String(JSON.parse(A.state()).boot || ''); } catch (e) {}   // vor App 5.20 leer: zählt wie bisher
+  var neu = gleich && boot && p[2] && p[2] !== boot;
+  setPref('eProbe', [DESIGN.id, gleich && !neu ? (+p[1] || 0) + 1 : 1, boot, (gleich && +p[3] || 0) + (neu ? 1 : 0)].join('|'));
   probeT = setTimeout(probeOk, 15000);
 }
 // Bestanden: 15 s gelaufen, ordentlich neu geladen oder vorher von CarPlay verdeckt
