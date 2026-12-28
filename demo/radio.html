@@ -16,6 +16,8 @@
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
 html.ov,body.ov{background:transparent}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;transition:transform .1s,opacity .1s}
+/* Alte WebViews (vor Chrome 83) malen nach dem Antippen einen gelben Kasten um den Knopf. Nur wer mit Tasten oder Drehknopf bedient, braucht ihn */
+html:not(.tasten) :focus{outline:none}
 button:active{transform:scale(.96);opacity:.85}
 .hidden{display:none!important}
 .stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden}
@@ -47,11 +49,30 @@ button:active{transform:scale(.96);opacity:.85}
 .bar i{display:block;width:100%;height:3px;border-radius:2px;background:rgba(255,255,255,.15);position:relative}
 .bar b{position:absolute;left:0;top:0;height:3px;border-radius:2px;background:var(--accent)}
 /* Sheet (Einstellungen) */
-#sheet{position:absolute;top:0;right:0;bottom:0;left:0;background:var(--bg);display:flex;flex-direction:column;padding:28px 0 0;z-index:10}
-.shead{display:flex;align-items:center;gap:16px;padding:0 40px 18px}
-.shead h1{flex:1;margin:0;font-size:34px;font-weight:700;letter-spacing:-.4px}
-.shead .back{height:56px;padding:0 22px;border-radius:28px;background:var(--card);font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px}
-.sbody{flex:1;overflow-y:auto;padding:0 40px 40px}
+#sheet{position:absolute;top:0;right:0;bottom:0;left:0;background:var(--bg);display:flex;z-index:10}
+#shMain{flex:1;min-width:0;display:flex;flex-direction:column;padding-top:28px}
+.shead{display:flex;align-items:center;padding:0 40px 18px}
+.shead h1{flex:1;min-width:0;margin:0;font-size:34px;font-weight:700;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shead .back{height:56px;padding:0 22px;border-radius:28px;background:var(--card);font-size:17px;font-weight:600;display:flex;align-items:center;margin-left:16px;flex-shrink:0}
+.shead .back svg{margin-right:8px}
+.shead .up{height:56px;padding-right:18px;font-size:17px;font-weight:600;color:var(--accent);display:flex;align-items:center;flex-shrink:0;max-width:300px;white-space:nowrap}
+.shead .up svg{margin-right:4px;flex-shrink:0}
+.shead .up span{overflow:hidden;text-overflow:ellipsis}
+.sbody{flex:1;min-height:0;overflow-y:auto;padding:0 40px 40px}
+/* Anpassen mit Seitenleiste (ab Oberfläche 34): links immer alle Bereiche, rechts gleich die Einstellungen. Ohne gap (Regel 2) */
+#shSide{width:372px;flex-shrink:0;padding:28px 16px 20px 28px;display:flex;flex-direction:column;position:relative}
+#shSide:after{content:"";position:absolute;right:0;top:28px;bottom:28px;width:1px;background:var(--line)}
+#shSide h1{margin:0 0 18px 12px;font-size:34px;font-weight:700;letter-spacing:-.4px;line-height:56px;white-space:nowrap}
+.nav{display:flex;align-items:center;width:100%;height:62px;flex-shrink:0;border-radius:16px;padding:0 12px;margin-bottom:4px;font-size:19px;font-weight:500;color:var(--sec);text-align:left;white-space:nowrap}
+.nav:active{transform:none;background:var(--card2)}
+.nav .ic{width:40px;height:40px;border-radius:11px;margin-right:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
+.nav .ic svg{width:24px;height:24px;position:relative;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav.on{background:var(--card);color:var(--text);font-weight:600}
+.nav.on .ic{color:var(--accent)}
+.nav.on .ic:before{content:"";position:absolute;left:0;top:0;width:100%;height:100%;border-radius:11px;background:var(--accent);opacity:.16}
+.nav.hinten{margin-top:auto;margin-bottom:0}
+.mitSeite .shead,.mitSeite .sbody{padding-left:24px}
+.mitSeite #shBack svg{display:none}
 .grp{margin-bottom:28px}
 .gh{font-size:13px;font-weight:500;letter-spacing:.6px;text-transform:uppercase;color:var(--sec);padding:0 20px 8px}
 .gf{font-size:13px;color:var(--sec);padding:8px 20px 0;line-height:1.4}
@@ -65,8 +86,8 @@ button:active{transform:scale(.96);opacity:.85}
 .row .chev{color:var(--ter);font-size:22px;margin-left:-6px}
 .row img{width:40px;height:40px}
 .sw{width:51px;height:31px;border-radius:16px;background:var(--card2);position:relative;transition:background .2s;flex-shrink:0}
-.sw:after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:14px;background:#FFF;transition:transform .2s cubic-bezier(.32,.72,0,1)}
-.sw.on{background:var(--ok)}.sw.on:after{transform:translateX(20px)}
+.sw:after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:14px;background:#FFF;transition:transform .2s cubic-bezier(.32,.72,0,1);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.sw.on{background:var(--accent)}.sw.on:after{transform:translateX(20px)}
 .grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px 12px}
 .app{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 4px;font-size:14px;font-weight:500;min-width:0}
 .app img{width:64px;height:64px}
@@ -107,7 +128,7 @@ input.txt{width:100%;height:64px;border-radius:16px;border:0;background:var(--ca
 .w-nav .bigbtn svg{width:15px;height:15px}
 .w-nav .dot{width:7px;height:7px;border-radius:4px}
 .w-cta #toCarplay,.w-nav #toCarplay{background:var(--cta1,#FFF);color:#000}
-[data-w=song] .play{background:var(--cta1,#FFF)}
+[data-w=song] .play,[data-w=tasten] .play{background:var(--cta1,#FFF)}
 #topbar.tb-line~#home [data-w=brand] .ter{color:var(--text)}
 .w-cta #lyrBtn{background:var(--cta2,var(--card));color:#000;font-weight:600}
 .w-weit #hClock{letter-spacing:.16em!important;text-indent:.16em}
@@ -149,6 +170,33 @@ input.txt{width:100%;height:64px;border-radius:16px;border:0;background:var(--ca
 .w-links #lyr,.w-rechts #lyr,.w-links #song,.w-rechts #song{width:100%}
 .w-links #lyr span,.w-rechts #lyr span,.w-links #song>div:first-child,.w-rechts #song>div:first-child{max-width:100%!important}
 .w-links #lCur,.w-rechts #lCur{white-space:normal!important;line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+/* Ab Oberfläche 35: Größe von Lyrics und Songtitel (lyrics.groesse) und die Musiktasten als eigenes Teil (tasten). --lf macht eine zu lange Zeile kleiner (lyrPassen) */
+.w-lg-klein #lyr,.w-lg-gross #lyr,.w-lg-riesig #lyr,.w-lg-klein #lyr span,.w-lg-gross #lyr span,.w-lg-riesig #lyr span{flex-shrink:0}
+.w-lg-klein #lCur{font-size:28px!important}.w-lg-klein #lPrev{font-size:17px!important}.w-lg-klein #lNext{font-size:19px!important}.w-lg-klein #sTitle{font-size:26px!important}.w-lg-klein #sArtist{font-size:20px!important}
+.w-lg-gross #lCur{font-size:calc(44px*var(--lf,1))!important}.w-lg-gross #lPrev{font-size:23px!important}.w-lg-gross #lNext{font-size:26px!important}.w-lg-gross #sTitle{font-size:38px!important}.w-lg-gross #sArtist{font-size:28px!important}
+.w-lg-riesig #lCur{font-size:calc(56px*var(--lf,1))!important}.w-lg-riesig #lPrev{font-size:27px!important}.w-lg-riesig #lNext{font-size:30px!important}.w-lg-riesig #sTitle{font-size:48px!important}.w-lg-riesig #sArtist{font-size:32px!important}
+.w-schmal.w-lg-klein #lCur{font-size:25px!important}.w-schmal.w-lg-gross #lCur{font-size:calc(38px*var(--lf,1))!important}.w-schmal.w-lg-riesig #lCur{font-size:calc(46px*var(--lf,1))!important}
+.w-schmal:not(.w-cover).w-lg-klein #sTitle{font-size:24px!important}.w-schmal:not(.w-cover).w-lg-gross #sTitle{font-size:34px!important}.w-schmal:not(.w-cover).w-lg-riesig #sTitle{font-size:40px!important}
+.w-schmal:not(.w-cover).w-lg-klein #sArtist{font-size:18px!important}.w-schmal:not(.w-cover).w-lg-gross #sArtist{font-size:24px!important}.w-schmal:not(.w-cover).w-lg-riesig #sArtist{font-size:27px!important}
+.w-cover.w-lg-klein #sTitle{font-size:30px!important}.w-cover.w-lg-gross #sTitle{font-size:42px!important}.w-cover.w-lg-riesig #sTitle{font-size:50px!important}
+[data-w=tasten] .tasten{margin-top:0!important}
+.t-klein{--tg:.8}.t-gross{--tg:1.25}.t-riesig{--tg:1.56}
+.t-ohne-zurueck #prev,.t-ohne-play #play,.t-ohne-weiter #next{display:none}
+.t-ohne-zurueck #play,.t-ohne-zurueck.t-ohne-play #next{margin-left:0!important}
+.t-klein .ctl{width:58px;height:58px;border-radius:29px}.t-klein .ctl svg{width:28px;height:28px}.t-klein .play{width:64px;height:64px;border-radius:32px}.t-klein #playIc{width:24px;height:24px}
+.t-gross .ctl{width:90px;height:90px;border-radius:45px}.t-gross .ctl svg{width:43px;height:43px}.t-gross .play{width:102px;height:102px;border-radius:51px}.t-gross #playIc{width:38px;height:38px}
+.t-riesig .ctl{width:112px;height:112px;border-radius:56px}.t-riesig .ctl svg{width:54px;height:54px}.t-riesig .play{width:128px;height:128px;border-radius:64px}.t-riesig #playIc{width:48px;height:48px}
+/* Formen der Musiktasten (tasten.form): leiste, eckig, symbole. Ohne Angabe wie immer der Kreis. Abstände als margin statt gap (alte WebView, Regel 2) */
+.t-f-leiste,.t-f-eckig,.t-f-symbole{gap:0!important}
+.t-f-leiste{height:calc(88px*var(--tg,1));padding:0 calc(10px*var(--tg,1));border-radius:calc(44px*var(--tg,1));background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.13)}
+.t-f-leiste .ctl{width:calc(108px*var(--tg,1));height:calc(80px*var(--tg,1));margin-left:0!important}.t-f-leiste .play{width:calc(68px*var(--tg,1));height:calc(68px*var(--tg,1));border-radius:calc(34px*var(--tg,1));margin:0 6px!important}
+.t-f-eckig .ctl{width:calc(104px*var(--tg,1));height:calc(78px*var(--tg,1));border-radius:calc(22px*var(--tg,1));background:rgba(255,255,255,.1)}.t-f-eckig .play{width:calc(148px*var(--tg,1));height:calc(78px*var(--tg,1));border-radius:calc(22px*var(--tg,1))}
+.t-f-eckig #play,.t-f-eckig #next{margin-left:calc(14px*var(--tg,1))!important}
+.w-schmal .t-f-eckig .ctl{width:calc(94px*var(--tg,1))}.w-schmal .t-f-eckig .play{width:calc(130px*var(--tg,1))}.w-schmal .t-f-eckig #play,.w-schmal .t-f-eckig #next{margin-left:calc(10px*var(--tg,1))!important}
+.t-f-symbole #play,.t-f-symbole #next{margin-left:calc(44px*var(--tg,1))!important}
+[data-w=song] .t-f-symbole .play,[data-w=tasten] .t-f-symbole .play{background:none;color:var(--cta1,#FFF)}.t-f-symbole #playIc{width:calc(56px*var(--tg,1));height:calc(56px*var(--tg,1))}
+.t-f-eckig.t-ohne-zurueck #play,.t-f-eckig.t-ohne-zurueck.t-ohne-play #next,.t-f-symbole.t-ohne-zurueck #play{margin-left:0!important}.t-f-leiste.t-ohne-zurueck.t-ohne-weiter{padding:0}.t-f-leiste.t-ohne-zurueck.t-ohne-weiter .play{margin:0 calc(10px*var(--tg,1))!important}
+.t-f-leiste.t-klein .play{width:60px;height:60px;border-radius:30px}.t-f-leiste.t-klein.t-ohne-zurueck.t-ohne-weiter .play{margin:0 5px!important}
 .w-gr-klein #hClock{font-size:120px!important;letter-spacing:-4px!important}
 .w-gr-gross #hClock{font-size:200px!important;letter-spacing:-7px!important}
 .w-leer-aus.leer{visibility:hidden}
@@ -165,11 +213,10 @@ input.txt{width:100%;height:64px;border-radius:16px;border:0;background:var(--ca
 .qa img{width:38px;height:38px}
 .w-nav .qa{width:46px}
 .w-nav .qa img{width:28px;height:28px}
-.oben-belegt #setupPill,.oben-belegt #dateWarn{top:86px!important}
 .seg{display:flex;background:var(--card);border-radius:14px;padding:4px}
 .seg button{flex:1;height:52px;border-radius:11px;font-size:17px;font-weight:500;color:var(--sec)}
 .seg button+button{margin-left:4px}
-.seg button.on{background:var(--card2);color:#FFF}
+.seg button.on{background:var(--card2);color:var(--text);font-weight:600;box-shadow:inset 0 -2px 0 var(--accent)}
 .sws{display:flex;flex-wrap:wrap;padding:11px 13px;background:var(--card);border-radius:16px}
 .sw2{width:52px;height:52px;border-radius:26px;margin:7px;position:relative}
 .sw2.on:after{content:"";position:absolute;top:-6px;right:-6px;bottom:-6px;left:-6px;border-radius:32px;border:3px solid #FFF}
@@ -221,7 +268,7 @@ input.hue::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;b
     <div class="lyr" id="lyHinten"></div>
     <div class="wbox hidden" data-w="brand"><div class="ter" id="hBrand" style="font-size:15px;font-weight:500;letter-spacing:1.2px">ONEOFONE</div></div>
     <div class="wbox hidden" data-w="status"><div class="sec" style="display:flex;align-items:center;gap:10px;font-size:15px"><span class="dot" id="btDot"></span><span id="btTxt"></span></div></div>
-    <button class="abs hidden" id="setupPill" style="left:50%;top:20px;transform:translateX(-50%);height:34px;padding:0 16px;border-radius:17px;background:var(--card);font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px"><span class="dot pulse" id="setupDot"></span><span id="setupTxt" data-t>Einrichtung</span></button>
+    <button class="abs hidden" id="setupPill" style="left:50%;top:20px;transform:translateX(-50%);height:34px;padding:0 16px;border-radius:17px;background:var(--card);font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px"><span class="dot pulse" id="setupDot"></span><span id="setupTxt" data-t>Einrichtung</span><span id="setupX" class="hidden" role="button" aria-label="Ausblenden" data-ta style="align-self:stretch;width:44px;margin-right:-16px;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="opacity:.6"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button>
 
     <div class="wbox hidden" data-w="clock">
       <div class="sec" id="hDate" style="font-size:24px;letter-spacing:-.2px"></div>
@@ -240,7 +287,7 @@ input.hue::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;b
           <div class="bar" id="bar"><i><b id="barFill" class="pfill" style="width:0"></b></i></div>
           <span id="pDur" style="width:48px">0:00</span>
         </div>
-        <button id="spLink" class="hidden bigbtn a" style="margin-top:4px" data-t>Spotify verbinden</button>
+        <div id="spRow" class="hidden" style="margin-top:4px;display:flex;align-items:center;gap:12px"><button id="spLink" class="bigbtn a" data-t>Spotify verbinden</button><button id="spNein" class="bigbtn hidden" data-t>Nicht jetzt</button></div>
       </div>
 
       <div id="lyr" class="hidden" style="margin-top:36px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-height:87px;max-width:1100px">
@@ -251,10 +298,11 @@ input.hue::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;b
 
       <div class="tasten" style="margin-top:26px;display:flex;align-items:center;gap:44px">
         <button class="ctl" id="prev" aria-label="Vorheriger Song" data-ta><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 12l9-6.5v13z"/><path d="M2.5 12l9-6.5v13z"/></svg></button>
-        <button class="play" id="play" aria-label="Abspielen"><svg id="playIc" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 4.5l12 7.5-12 7.5z"/></svg></button>
+        <button class="play" id="play" aria-label="Abspielen"><svg id="playIc" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4.5l12 7.5-12 7.5z"/></svg></button>
         <button class="ctl" id="next" aria-label="Nächster Song" data-ta><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 12l-9-6.5v13z"/><path d="M21.5 12l-9-6.5v13z"/></svg></button>
       </div>
     </div>
+    <div class="wbox hidden" data-w="tasten"></div>
 
     <div class="wbox hidden" data-w="launcher"><div style="display:flex;justify-content:center;gap:12px">
       <button class="bigbtn w" id="toCarplay"><span id="cpTxt" data-t>Zurück zu CarPlay</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -271,8 +319,11 @@ input.hue::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;b
 
   <!-- Einstellungen & Listen -->
   <div id="sheet" class="hidden">
-    <div class="shead"><h1 id="shTitle"></h1><button class="back" id="shBack"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="shBackTxt">Fertig</span></button></div>
-    <div class="sbody" id="shBody"></div>
+    <div id="shSide" class="hidden"><h1 data-t>Anpassen</h1><div id="shNav" style="flex:1;display:flex;flex-direction:column"></div></div>
+    <div id="shMain">
+      <div class="shead"><button class="up hidden" id="shUp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="shUpTxt"></span></button><h1 id="shTitle"></h1><button class="back" id="shBack"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="shBackTxt">Fertig</span></button></div>
+      <div class="sbody" id="shBody"></div>
+    </div>
   </div>
   <div class="toast" id="toast"></div>
 </div>
@@ -437,8 +488,8 @@ function fmt(ms) { var t = Math.floor(Math.max(0, ms) / 1000), m = Math.floor(t 
 // Neue Radios bleiben auf „Automatisch“, also Sprache des Systems.
 if (pref('mig6', '') !== '1') { if (pref('lang', '') === '' && pref('mig5', '') === '1') setPref('lang', 'de'); setPref('mig6', '1'); }
 var SPRACHE = (function () { var l = pref('lang', ''); return l === 'de' || l === 'en' ? l : /^de/i.test(navigator.language || 'de') ? 'de' : 'en'; })();
-var EN = {"Lautstärke": "Volume","Bernstein": "Amber","Bordcomputer": "Trip computer","Horizont": "Horizon","Hallo": "Hello","Guten Morgen": "Good morning","Guten Abend": "Good evening","iPhone verbindet · CarPlay startet gleich": "iPhone connecting · CarPlay starting","iPhone verbunden": "iPhone connected","CarPlay startet": "CarPlay starting","Startbildschirm": "Home screen","CarPlay-App wählen": "Choose CarPlay app","CarPlay-App nicht gefunden – einmal auswählen, dann startet sie automatisch": "CarPlay app not found – choose it once, then it starts automatically","Einrichtung": "Setup","Einrichtung abgeschlossen": "Setup complete","Zurück zu CarPlay": "Back to CarPlay","CarPlay einrichten": "Set up CarPlay","Anpassen": "Customize","Spotify verbinden": "Connect Spotify","Datum am Radio falsch – tippen zum Einstellen": "Radio date is wrong – tap to set it","Lyrics werden geladen": "Loading lyrics","Lyrics werden geladen …": "Loading lyrics …","Bluetooth aus": "Bluetooth off","iPhone nicht verbunden": "iPhone not connected","verbunden": "connected","Spotify noch nicht verbunden": "Spotify not connected yet","Nichts läuft": "Nothing playing","Spotify am iPhone starten": "Start Spotify on your iPhone","Lyrics brauchen Internet": "Lyrics need internet","Zu Hause im WLAN klappt’s": "Works at home on Wi-Fi","Keine Lyrics zu diesem Song": "No lyrics for this song","Kein Internet": "No internet","Hotspot am iPhone an? Ich versuch’s gleich nochmal.": "iPhone hotspot on? Trying again shortly.","Blendet sich gleich aus": "Hiding in a moment","Einfach genießen": "Just enjoy","Abspielen": "Play","Vorheriger Song": "Previous song","Nächster Song": "Next song","Zurück": "Back","Fertig": "Done","An": "On","Aus": "Off","✓ Erledigt": "✓ Done","Aussehen": "Appearance","Farben & Leuchten": "Colors & glow","Alle an": "All on","Schnellstart": "Quick launch","Keine": "None","Text oben links": "Text top left","Nachts Helligkeit senken": "Dim at night","Musik & CarPlay": "Music & CarPlay","Verbunden": "Connected","Verbinden": "Connect","Spotify abmelden?": "Sign out of Spotify?","Abmelden": "Sign out","CarPlay-App": "CarPlay app","Nicht gefunden": "Not found","CarPlay beim Start öffnen": "Open CarPlay on start","Töne": "Sounds","Systemleiste ausblenden": "Hide system bar","Fahrt zurücksetzen": "Reset trip","Fahrt zurückgesetzt": "Trip reset","Weitere Einstellungen": "More settings","Jetzt nach Updates suchen": "Check for updates now","Suche nach neuer Version …": "Looking for a new version …","Bastelmodus (Updates alle 5 s)": "Tinker mode (updates every 5 s)","Diagnose": "Diagnostics","Bastelmodus nur, wenn wir live dran schrauben. Im Alltag sucht das Radio beim Start und alle 30 Minuten nach Updates.": "Tinker mode only while working on it live. Normally the radio checks for updates at start and every 30 minutes.","Sprache": "Language","Automatisch": "Automatic","Begrüßung (Zündung an)": "Welcome (ignition on)","Zufall": "Random","Piepser": "Beep","Was spielt": "What plays","Noch keine eigenen Sounds. Du lädst sie mit der Handy-App hoch.": "No custom sounds yet. Upload them with the phone app.","Lautstärke eigener Sounds": "Volume of custom sounds","Leise": "Quiet","Mittel": "Medium","Laut": "Loud","Zufall, jedes Mal ein anderer": "Random, a different one each time","Antippen wählt den Sound und spielt ihn einmal ab.": "Tap to choose a sound and play it once.","Bluetooth-Einstellungen": "Bluetooth settings","Android-Einstellungen": "Android settings","Original-Oberfläche öffnen": "Open original launcher","ab App 4.5": "from app 4.5","Versionen": "Versions","Internet testen": "Test internet","Song-Quelle testen": "Test song source","Fehlerprotokoll": "Error log","Oberfläche neu laden": "Reload interface","Unbekanntes Radio (sicherer Grundmodus)": "Unknown radio (safe mode)","Wie im Design": "As in the design","Angepasst": "Customized","Akzentfarbe": "Accent color","Regler für jede andere Farbe.": "Slider for any other color.","Lila ist das Original.": "Purple is the original.","Akzentfarbe folgt dem Album-Cover": "Accent color follows the album cover","Leuchten": "Glow","Aus (Original)": "Off (original)","Sanft": "Soft","Leuchten atmet langsam": "Glow breathes slowly","Lyrics – aktuelle Zeile": "Lyrics – current line","Weiß (Original)": "White (original)","Weiß": "White","Album-Farbe": "Album color","Oder eine eigene Farbe antippen.": "Or tap a color of your own.","Lyrics – andere Zeilen": "Lyrics – other lines","Stärker gedimmt": "More dimmed","Heller": "Brighter","Karaoke: Zeile füllt sich im Takt": "Karaoke: line fills in time","Lyrics – Timing": "Lyrics – timing","Sofort": "Instant","+0,5 s": "+0.5 s","+1,5 s": "+1.5 s","Laufen die Lyrics zu früh, weiter rechts wählen. Der Ton kommt über Funk-CarPlay etwas später an.": "If the lyrics run early, choose further right. Sound over wireless CarPlay arrives a little later.","Hintergrund": "Background","Schwarz": "Black","Schwarz (Original)": "Black (original)","Farbschimmer": "Color shimmer","Album-Cover": "Album cover","Farbe des Designs": "Design color","Album-Cover braucht Internet, sonst bleibt es schwarz.": "Album cover needs internet, otherwise it stays black.","Alles auf Original zurücksetzen": "Reset everything to original","Original-Design wiederhergestellt": "Original design restored","Farben und Leuchten passt du pro Design an. Weitere Designs kommen später über die Handy-App.": "Colors and glow are set per design. More designs will come with the phone app.","✓ Aktiv": "✓ Active","✗ Benachrichtigungszugriff fehlt.\nUnten auf „Zugriff erlauben“ tippen, OneOfOne einschalten, zurückkommen.": "✗ Notification access missing.\nTap “Allow access” below, turn on OneOfOne, come back.","Zugriff erlauben": "Allow access","(kein Titel)": "(no title)","▶ läuft": "▶ playing","⏸ Pause": "⏸ paused","✓ ZLink liefert Song-Infos – Offline-Modus ist möglich!": "✓ ZLink provides song info – offline mode is possible!","~ Es gibt Mediensitzungen, aber keine von ZLink mit Titel.": "~ There are media sessions, but none from ZLink with a title.","✗ Noch keine Song-Infos. Musik über CarPlay abspielen und 10 s warten.": "✗ No song info yet. Play music via CarPlay and wait 10 s.","Mediensitzungen:": "Media sessions:","Benachrichtigungen:": "Notifications:","keine": "none","Fehler:": "Error:","Mach ein Foto von diesem Bildschirm, während Musik über CarPlay läuft, und schick es mir.": "Take a photo of this screen while music plays via CarPlay.","✓ Alles erledigt": "✓ All done","Nötig": "Required","Als Startbildschirm festlegen": "Set as home screen","Festlegen": "Set","Auswählen": "Choose","Empfohlen": "Recommended","Standort (Fahrt, Nachtmodus)": "Location (trip, night mode)","iPhone koppeln": "Pair iPhone","Koppeln": "Pair","Handy gekoppelt": "Phone paired","Lässt sich „Song-Infos“ nicht einschalten (Android 13 und neuer): Einstellungen → Apps → OneOfOne → ⋮ → „Eingeschränkte Einstellungen zulassen“, dann nochmal.": "Can’t turn on “Song info” (Android 13 and newer): Settings → Apps → OneOfOne → ⋮ → “Allow restricted settings”, then try again.","Erlauben": "Allow","Bluetooth (iPhone erkennen)": "Bluetooth (detect iPhone)","Helligkeit ändern (Nachtmodus)": "Change brightness (night mode)","Song-Infos ohne Internet": "Song info without internet","Welche App zeigt CarPlay?": "Which app shows CarPlay?","Meist heißt sie ZLink, AutoKit oder ähnlich.": "Usually it is called ZLink, AutoKit or similar.","Uhr und Datum": "Clock and date","Song und Lyrics": "Song and lyrics","Knopfleiste": "Button bar","Fahrt": "Trip","iPhone-Status": "iPhone status","Menü ohne Knopfleiste: lange auf den Startbildschirm drücken": "Menu without button bar: long-press the home screen","Gilt nur für dieses Design. Was du ausblendest, bleibt aus, bis du es wieder einschaltest.": "Applies to this design only. What you hide stays hidden until you turn it back on.","Bis zu 3 Apps direkt in der Knopfleiste": "Up to 3 apps right in the button bar","Höchstens 3 Apps, erst eine abwählen": "At most 3 apps, remove one first","Antippen nimmt eine App dazu oder wieder raus.": "Tap to add or remove an app.","Keine andere Oberfläche gefunden": "No other launcher found","Original-Oberfläche": "Original launcher","Aus dem Live-Ordner": "From the live folder","Immer die neueste": "Always the newest","Neueste Version wird geladen": "Loading the newest version","Version 0 · Verbindungstest": "Version 0 · connection test","✓ aktiv": "✓ active","Eine ältere Version bleibt fest, bis du „Immer die neueste“ wählst.": "An older version stays pinned until you choose “Always the newest”.","Noch keine Liste – „Jetzt nach Updates suchen“ tippen.": "No list yet – tap “Check for updates now”.","Abbrechen": "Cancel", "Handy koppeln": "Pair phone", "Code": "Code", "Gekoppelte Handys": "Paired phones", "Entfernen": "Remove", "Entfernt": "Removed", "Noch kein Handy gekoppelt": "No phone paired yet", "In der Handy-App „Radio koppeln“ antippen und den Code scannen oder eintippen. Gilt 10 Minuten.": "In the phone app tap “Pair radio” and scan or type the code. Valid for 10 minutes.","Speichern": "Save","Keine Einträge": "No entries","Internet-Test": "Internet test","Teste …": "Testing …","Datum am Radio:": "Radio date:","WLAN/Netz:": "Wi-Fi/network:","✓ verbunden": "✓ connected","✗ NICHT verbunden": "✗ NOT connected","✗ FALSCH – sichere Verbindungen scheitern": "✗ WRONG – secure connections fail","Internet allgemein": "Internet in general","Wetter (open-meteo)": "Weather (open-meteo)","Live-Ordner (Drive)": "Live folder (Drive)","WLAN lässt das Radio nicht ins Internet (Router-Sperre oder Anmeldeseite?)": "Wi-Fi doesn’t let the radio go online (router block or login page?)","Fehler": "error","Begrüßung beim Aufwachen": "Welcome when waking up","Begrüßung": "Welcome","Lichtlauf": "Light sweep","Beim Aufwachen (Zündung an)": "When waking up (ignition on)","Lichtlauf: Die Bögen und Ringe deines Designs laden sich auf wie ein Kombiinstrument beim Motorstart, dann erscheinen Uhr und Song. Ohne Bogen läuft ein Ring um die Uhr.": "Light sweep: the arcs and rings of your design charge up like an instrument cluster at engine start, then clock and song appear. Without an arc, a ring runs around the clock.","Jetzt abspielen": "Play now","Eigene Designs": "Your designs","Gebaut im Editor der Handy-App.": "Built in the phone app editor.","Eigenes Design löschen": "Delete a design of yours","Löschen": "Delete","Am Handy bleibt dein Entwurf im Editor.": "Your draft stays in the editor on your phone.","Farben und Leuchten passt du pro Design an. Eigene Designs baust du im Editor der Handy-App.": "Colors and glow are set per design. Build your own designs in the phone app editor.","Gelöscht": "Deleted","Ging nicht": "Did not work","Dein Name": "Your name","Keiner": "None","Das Radio sucht beim Start und alle 30 Minuten nach Updates.": "The radio checks for updates at start and every 30 minutes.","Entwicklermodus an": "Developer mode on","Entwicklermodus aus": "Developer mode off","Update-Kanal": "Update channel","Stabil": "Stable","Beta": "Beta","Beta bekommt neue Versionen zuerst. Kunden sind immer auf Stabil. Antwortet die eigene Adresse nicht, kommt das Update weiter aus dem Drive.": "Beta gets new versions first. Customers are always on Stable. If our own address does not answer, updates still come from the Drive.","Entwicklermodus an: Bastelmodus, Versionswahl, Song-Quelle und Bastel-Zugang. 7× auf „Radio“ schaltet ihn aus.": "Developer mode on: tinker mode, version choice, song source and dev access. Tap “Radio” 7 times to turn it off.","Tacho": "Speedometer","Echtes Tempo": "Real speed","Echtes Tempo (GPS)": "Real speed (GPS)","Wie dein Auto-Tacho": "Like your car’s speedometer","Der Tacho im Auto zeigt etwas mehr an, als du fährst, bei 100 meist 103 bis 105. GPS misst das echte Tempo. Mit dem Vorlauf passt die Zahl am Radio zu deinem Auto.": "Your car’s speedometer shows a bit more than you actually drive, usually 103 to 105 at 100. GPS measures the real speed. With the lead, the number on the radio matches your car.","Lyrics einrichten": "Set up lyrics","Noch keine Lyrics": "No lyrics yet","Einmal einrichten, dauert eine Minute": "Set up once, takes a minute","Musik am iPhone starten": "Start music on your iPhone","Schau auf dein iPhone.": "Look at your iPhone.","Tipp dort auf die Mitteilung von OneOfOne und wähl deine Musik-App. Das dauert eine Minute, am besten im Stand.": "Tap the OneOfOne notification there and pick your music app. It takes a minute, best while parked.","Mit dem iPhone scannen": "Scan with your iPhone","Kamera öffnen und auf den Code halten. Dann öffnet sich OneOfOne und richtet Lyrics ein, in einer Minute.": "Open the camera and point it at the code. OneOfOne opens and sets up lyrics in a minute.","Oder in OneOfOne auf „Lyrics einrichten“ tippen. Dafür brauchst du die App auf deinem iPhone.": "Or tap “Set up lyrics” in OneOfOne. You need the app on your iPhone for this.","Lyrics kommen über dein iPhone: Es sagt dem Radio, welcher Song gerade läuft.": "Lyrics come through your iPhone: it tells the radio which song is playing.","Lyrics laufen": "Lyrics are running","Keine Mitteilung? Dann den Code mit der iPhone-Kamera scannen.": "No notification? Then scan the code with your iPhone camera.","Musik": "Music","Spotify am Radio": "Spotify on the radio","Über dein iPhone": "Via your iPhone","Einrichten": "Set up","Tempo: Standort erlauben": "Speed: allow location","Tempo: Standort ist aus": "Speed: location is off","Nicht erlaubt": "Not allowed","Standort ist aus": "Location is off","Noch kein Empfang": "No signal yet","Kein Empfang": "No signal","Empfang": "Signal","Tempo berechnet": "speed calculated","Standort (Tempo, Fahrt, Nachtmodus)": "Location (speed, trip, night mode)","Einschalten": "Turn on","Kamera öffnen und auf den Code halten, dann den Link antippen. Die Seite öffnet OneOfOne und richtet Lyrics ein, in einer Minute.": "Open the camera, point it at the code and tap the link. The page opens OneOfOne and sets up lyrics in a minute."};
-var EN_MUSTER = [[/^Einrichtung: noch (\d+) Schritte?$/, "Setup: $1 left"],[/^(\d+) von 5 erledigt$/, "$1 of 5 done"],[/^(\d+) aus$/, "$1 off"],[/^Design „(.+)“$/, "Design “$1”"],[/^Farben wie im Design „(.+)“$/, "Colors as in design “$1”"],[/^Auf „(.+)“ zurücksetzen$/, "Reset to “$1”"],[/^Gilt nur für das Design „(.+)“\.$/, "Applies to design “$1” only."],[/^Version (\d+) wird geladen$/, "Loading version $1"],[/^(\d+) eigene Sounds auf diesem Radio\.$/, "$1 custom sounds on this radio."],[/^1 eigener Sound auf diesem Radio\.$/, "1 custom sound on this radio."],[/^Oberfläche (\d+)/, "Interface $1"],[/^Noch (\d)× bis Entwicklermodus aus$/, "$1 more taps to turn off developer mode"],[/^Noch (\d)× bis Entwicklermodus$/, "$1 more taps to developer mode"],[/ \(fest\)/, " (pinned)"],[/ · geprüft /, " · checked "],[/ \(vermutet\)$/, " (assumed)"],[/^1 Handy$/, "1 phone"],[/^(\d+) Handys$/, "$1 phones"],[/ · verbunden$/, " · connected"],[/^„(.+)“ entfernen\?$/, "Remove “$1”?"],[/^„(.+)“ löschen\?$/, "Delete “$1”?"],[/^Kein Empfang seit (\d+) s$/, "No signal for $1 s"],[/^Empfang · /, "Signal · "]];
+var EN = {"Lautstärke": "Volume","Kein Ton": "No sound","Nicht jetzt": "Not now","Ausblenden": "Hide","Einrichten geht jederzeit unter „Anpassen → Lyrics“": "You can set it up any time under “Customize → Lyrics”","Dein Design macht Probleme, deshalb läuft jetzt „MidnightPerfection“": "Your design is causing problems, so “MidnightPerfection” is showing now","Bernstein": "Amber","Bordcomputer": "Trip computer","Horizont": "Horizon","Hallo": "Hello","Guten Morgen": "Good morning","Guten Abend": "Good evening","iPhone verbindet · CarPlay startet gleich": "iPhone connecting · CarPlay starting","iPhone verbunden": "iPhone connected","CarPlay startet": "CarPlay starting","Startbildschirm": "Home screen","CarPlay-App wählen": "Choose CarPlay app","CarPlay-App nicht gefunden – einmal auswählen, dann startet sie automatisch": "CarPlay app not found – choose it once, then it starts automatically","Einrichtung": "Setup","Einrichtung abgeschlossen": "Setup complete","Zurück zu CarPlay": "Back to CarPlay","CarPlay einrichten": "Set up CarPlay","Anpassen": "Customize","Spotify verbinden": "Connect Spotify","Datum am Radio falsch – tippen zum Einstellen": "Radio date is wrong – tap to set it","Lyrics werden geladen": "Loading lyrics","Lyrics werden geladen …": "Loading lyrics …","Bluetooth aus": "Bluetooth off","iPhone nicht verbunden": "iPhone not connected","verbunden": "connected","Spotify noch nicht verbunden": "Spotify not connected yet","Nichts läuft": "Nothing playing","Spotify am iPhone starten": "Start Spotify on your iPhone","Lyrics brauchen Internet": "Lyrics need internet","Zu Hause im WLAN klappt’s": "Works at home on Wi-Fi","Keine Lyrics zu diesem Song": "No lyrics for this song","Kein Internet": "No internet","Hotspot am iPhone an? Ich versuch’s gleich nochmal.": "iPhone hotspot on? Trying again shortly.","Blendet sich gleich aus": "Hiding in a moment","Einfach genießen": "Just enjoy","Abspielen": "Play","Vorheriger Song": "Previous song","Nächster Song": "Next song","Zurück": "Back","Fertig": "Done","An": "On","Aus": "Off","✓ Erledigt": "✓ Done","Aussehen": "Appearance","Farben & Leuchten": "Colors & glow","Alle an": "All on","Schnellstart": "Quick launch","Keine": "None","Text oben links": "Text top left","Nachts Helligkeit senken": "Dim at night","Musik & CarPlay": "Music & CarPlay","Verbunden": "Connected","Verbinden": "Connect","Spotify abmelden?": "Sign out of Spotify?","Abmelden": "Sign out","CarPlay-App": "CarPlay app","Nicht gefunden": "Not found","CarPlay beim Start öffnen": "Open CarPlay on start","Töne": "Sounds","Systemleiste ausblenden": "Hide system bar","Fahrt zurücksetzen": "Reset trip","Fahrt zurückgesetzt": "Trip reset","Weitere Einstellungen": "More settings","Jetzt nach Updates suchen": "Check for updates now","Suche nach neuer Version …": "Looking for a new version …","Bastelmodus (Updates alle 5 s)": "Tinker mode (updates every 5 s)","Diagnose": "Diagnostics","Bastelmodus nur, wenn wir live dran schrauben. Im Alltag sucht das Radio beim Start und alle 30 Minuten nach Updates.": "Tinker mode only while working on it live. Normally the radio checks for updates at start and every 30 minutes.","Sprache": "Language","Automatisch": "Automatic","Begrüßung (Zündung an)": "Welcome (ignition on)","Zufall": "Random","Piepser": "Beep","Was spielt": "What plays","Noch keine eigenen Sounds. Du lädst sie mit der Handy-App hoch.": "No custom sounds yet. Upload them with the phone app.","Lautstärke eigener Sounds": "Volume of custom sounds","Leise": "Quiet","Mittel": "Medium","Laut": "Loud","Zufall, jedes Mal ein anderer": "Random, a different one each time","Antippen wählt den Sound und spielt ihn einmal ab.": "Tap to choose a sound and play it once.","Bluetooth-Einstellungen": "Bluetooth settings","Android-Einstellungen": "Android settings","Original-Oberfläche öffnen": "Open original launcher","ab App 4.5": "from app 4.5","Versionen": "Versions","Internet testen": "Test internet","Song-Quelle testen": "Test song source","Fehlerprotokoll": "Error log","Oberfläche neu laden": "Reload interface","Unbekanntes Radio (sicherer Grundmodus)": "Unknown radio (safe mode)","Wie im Design": "As in the design","Angepasst": "Customized","Akzentfarbe": "Accent color","Regler für jede andere Farbe.": "Slider for any other color.","Lila ist das Original.": "Purple is the original.","Akzentfarbe folgt dem Album-Cover": "Accent color follows the album cover","Leuchten": "Glow","Aus (Original)": "Off (original)","Sanft": "Soft","Leuchten atmet langsam": "Glow breathes slowly","Lyrics – aktuelle Zeile": "Lyrics – current line","Weiß (Original)": "White (original)","Weiß": "White","Album-Farbe": "Album color","Oder eine eigene Farbe antippen.": "Or tap a color of your own.","Lyrics – andere Zeilen": "Lyrics – other lines","Stärker gedimmt": "More dimmed","Heller": "Brighter","Karaoke: Zeile füllt sich im Takt": "Karaoke: line fills in time","Lyrics – Timing": "Lyrics – timing","Sofort": "Instant","+0,5 s": "+0.5 s","+1,5 s": "+1.5 s","Laufen die Lyrics zu früh, weiter rechts wählen. Der Ton kommt über Funk-CarPlay etwas später an.": "If the lyrics run early, choose further right. Sound over wireless CarPlay arrives a little later.","Hintergrund": "Background","Schwarz": "Black","Schwarz (Original)": "Black (original)","Farbschimmer": "Color shimmer","Album-Cover": "Album cover","Farbe des Designs": "Design color","Album-Cover braucht Internet, sonst bleibt es schwarz.": "Album cover needs internet, otherwise it stays black.","Alles auf Original zurücksetzen": "Reset everything to original","Original-Design wiederhergestellt": "Original design restored","Farben und Leuchten passt du pro Design an. Weitere Designs kommen später über die Handy-App.": "Colors and glow are set per design. More designs will come with the phone app.","✓ Aktiv": "✓ Active","✗ Benachrichtigungszugriff fehlt.\nUnten auf „Zugriff erlauben“ tippen, OneOfOne einschalten, zurückkommen.": "✗ Notification access missing.\nTap “Allow access” below, turn on OneOfOne, come back.","Zugriff erlauben": "Allow access","(kein Titel)": "(no title)","▶ läuft": "▶ playing","⏸ Pause": "⏸ paused","✓ ZLink liefert Song-Infos – Offline-Modus ist möglich!": "✓ ZLink provides song info – offline mode is possible!","~ Es gibt Mediensitzungen, aber keine von ZLink mit Titel.": "~ There are media sessions, but none from ZLink with a title.","✗ Noch keine Song-Infos. Musik über CarPlay abspielen und 10 s warten.": "✗ No song info yet. Play music via CarPlay and wait 10 s.","Mediensitzungen:": "Media sessions:","Benachrichtigungen:": "Notifications:","keine": "none","Fehler:": "Error:","Mach ein Foto von diesem Bildschirm, während Musik über CarPlay läuft, und schick es mir.": "Take a photo of this screen while music plays via CarPlay.","✓ Alles erledigt": "✓ All done","Nötig": "Required","Als Startbildschirm festlegen": "Set as home screen","Festlegen": "Set","Auswählen": "Choose","Empfohlen": "Recommended","Standort (Fahrt, Nachtmodus)": "Location (trip, night mode)","iPhone koppeln": "Pair iPhone","Koppeln": "Pair","Handy gekoppelt": "Phone paired","Lässt sich „Song-Infos“ nicht einschalten (Android 13 und neuer): Einstellungen → Apps → OneOfOne → ⋮ → „Eingeschränkte Einstellungen zulassen“, dann nochmal.": "Can’t turn on “Song info” (Android 13 and newer): Settings → Apps → OneOfOne → ⋮ → “Allow restricted settings”, then try again.","Erlauben": "Allow","Bluetooth (iPhone erkennen)": "Bluetooth (detect iPhone)","Helligkeit ändern (Nachtmodus)": "Change brightness (night mode)","Song-Infos ohne Internet": "Song info without internet","Welche App zeigt CarPlay?": "Which app shows CarPlay?","Meist heißt sie ZLink, AutoKit oder ähnlich.": "Usually it is called ZLink, AutoKit or similar.","Uhr und Datum": "Clock and date","Song und Lyrics": "Song and lyrics","Musiktasten": "Music buttons", "Knopfleiste": "Button bar","Fahrt": "Trip","iPhone-Status": "iPhone status","Menü ohne Knopfleiste: lange auf den Startbildschirm drücken": "Menu without button bar: long-press the home screen","Gilt nur für dieses Design. Was du ausblendest, bleibt aus, bis du es wieder einschaltest.": "Applies to this design only. What you hide stays hidden until you turn it back on.","Bis zu 3 Apps direkt in der Knopfleiste": "Up to 3 apps right in the button bar","Höchstens 3 Apps, erst eine abwählen": "At most 3 apps, remove one first","Antippen nimmt eine App dazu oder wieder raus.": "Tap to add or remove an app.","Keine andere Oberfläche gefunden": "No other launcher found","Original-Oberfläche": "Original launcher","Von 1of1radio.de": "From 1of1radio.de","Immer die neueste": "Always the newest","Neueste Version wird geladen": "Loading the newest version","Version 0 · Verbindungstest": "Version 0 · connection test","✓ aktiv": "✓ active","Eine ältere Version bleibt fest, bis du „Immer die neueste“ wählst.": "An older version stays pinned until you choose “Always the newest”.","Noch keine Liste – „Jetzt nach Updates suchen“ tippen.": "No list yet – tap “Check for updates now”.","Abbrechen": "Cancel", "Handy koppeln": "Pair phone", "Code": "Code", "Gekoppelte Handys": "Paired phones", "Entfernen": "Remove", "Entfernt": "Removed", "Noch kein Handy gekoppelt": "No phone paired yet", "In der Handy-App „Radio koppeln“ antippen und den Code scannen oder eintippen. Gilt 10 Minuten.": "In the phone app tap “Pair radio” and scan or type the code. Valid for 10 minutes.","Speichern": "Save","Keine Einträge": "No entries","Internet-Test": "Internet test","Teste …": "Testing …","Datum am Radio:": "Radio date:","WLAN/Netz:": "Wi-Fi/network:","✓ verbunden": "✓ connected","✗ NICHT verbunden": "✗ NOT connected","✗ FALSCH – sichere Verbindungen scheitern": "✗ WRONG – secure connections fail","Internet allgemein": "Internet in general","Wetter (open-meteo)": "Weather (open-meteo)","Updates (1of1radio.de)": "Updates (1of1radio.de)","WLAN lässt das Radio nicht ins Internet (Router-Sperre oder Anmeldeseite?)": "Wi-Fi doesn’t let the radio go online (router block or login page?)","Fehler": "error","Begrüßung beim Aufwachen": "Welcome when waking up","Begrüßung": "Welcome","Lichtlauf": "Light sweep","Beim Aufwachen (Zündung an)": "When waking up (ignition on)","Lichtlauf: Die Bögen und Ringe deines Designs laden sich auf wie ein Kombiinstrument beim Motorstart, dann erscheinen Uhr und Song. Ohne Bogen läuft ein Ring um die Uhr.": "Light sweep: the arcs and rings of your design charge up like an instrument cluster at engine start, then clock and song appear. Without an arc, a ring runs around the clock.","Jetzt abspielen": "Play now","Eigene Designs": "Your designs","Gebaut im Editor der Handy-App.": "Built in the phone app editor.","Eigenes Design löschen": "Delete a design of yours","Löschen": "Delete","Am Handy bleibt dein Entwurf im Editor.": "Your draft stays in the editor on your phone.","Farben und Leuchten passt du pro Design an. Eigene Designs baust du im Editor der Handy-App.": "Colors and glow are set per design. Build your own designs in the phone app editor.","Gelöscht": "Deleted","Ging nicht": "Did not work","Dein Name": "Your name","Keiner": "None","Das Radio sucht beim Start und alle 30 Minuten nach Updates.": "The radio checks for updates at start and every 30 minutes.","Entwicklermodus an": "Developer mode on","Entwicklermodus aus": "Developer mode off","Update-Kanal": "Update channel","Stabil": "Stable","Beta": "Beta","Beta bekommt neue Versionen zuerst. Kunden sind immer auf Stabil. Updates kommen von 1of1radio.de.": "Beta gets new versions first. Customers are always on Stable. Updates come from 1of1radio.de.","Entwicklermodus an: Bastelmodus, Versionswahl, Song-Quelle und Bastel-Zugang. 7× auf „Radio“ schaltet ihn aus.": "Developer mode on: tinker mode, version choice, song source and dev access. Tap “Radio” 7 times to turn it off.","Tacho": "Speedometer","Echtes Tempo": "Real speed","Echtes Tempo (GPS)": "Real speed (GPS)","Wie dein Auto-Tacho": "Like your car’s speedometer","Der Tacho im Auto zeigt etwas mehr an, als du fährst, bei 100 meist 103 bis 105. GPS misst das echte Tempo. Mit dem Vorlauf passt die Zahl am Radio zu deinem Auto.": "Your car’s speedometer shows a bit more than you actually drive, usually 103 to 105 at 100. GPS measures the real speed. With the lead, the number on the radio matches your car.","Lyrics einrichten": "Set up lyrics","Noch keine Lyrics": "No lyrics yet","Einmal einrichten, dauert eine Minute": "Set up once, takes a minute","Musik am iPhone starten": "Start music on your iPhone","Schau auf dein iPhone.": "Look at your iPhone.","Tipp dort auf die Mitteilung von OneOfOne und wähl deine Musik-App. Das dauert eine Minute, am besten im Stand.": "Tap the OneOfOne notification there and pick your music app. It takes a minute, best while parked.","Mit dem iPhone scannen": "Scan with your iPhone","Kamera öffnen und auf den Code halten. Dann öffnet sich OneOfOne und richtet Lyrics ein, in einer Minute.": "Open the camera and point it at the code. OneOfOne opens and sets up lyrics in a minute.","Oder in OneOfOne auf „Lyrics einrichten“ tippen. Dafür brauchst du die App auf deinem iPhone.": "Or tap “Set up lyrics” in OneOfOne. You need the app on your iPhone for this.","Lyrics kommen über dein iPhone: Es sagt dem Radio, welcher Song gerade läuft.": "Lyrics come through your iPhone: it tells the radio which song is playing.","Lyrics laufen": "Lyrics are running","Keine Mitteilung? Dann den Code mit der iPhone-Kamera scannen.": "No notification? Then scan the code with your iPhone camera.","Musik": "Music","Spotify am Radio": "Spotify on the radio","Über dein iPhone": "Via your iPhone","Einrichten": "Set up","Tempo: Standort erlauben": "Speed: allow location","Tempo: Standort ist aus": "Speed: location is off","Nicht erlaubt": "Not allowed","Standort ist aus": "Location is off","Noch kein Empfang": "No signal yet","Kein Empfang": "No signal","Empfang": "Signal","Tempo berechnet": "speed calculated","Standort (Tempo, Fahrt, Nachtmodus)": "Location (speed, trip, night mode)","Einschalten": "Turn on","Kamera öffnen und auf den Code halten, dann den Link antippen. Die Seite öffnet OneOfOne und richtet Lyrics ein, in einer Minute.": "Open the camera, point it at the code and tap the link. The page opens OneOfOne and sets up lyrics in a minute.","CarPlay & Handy": "CarPlay & phone","Updates & Hilfe": "Updates & help","Texte": "Text","Farben & Leuchten gelten nur für das gerade gewählte Design.": "Colors & glow apply only to the design you have chosen.","Lyrics auf dem Startbildschirm": "Lyrics on the home screen","Woher die Lyrics kommen": "Where the lyrics come from","Der Knopf „Lyrics“ auf dem Startbildschirm schaltet sie auch ein und aus.": "The “Lyrics” button on the home screen turns them on and off too.","Laufen die Lyrics zu früh, weiter rechts wählen. Der Ton kommt über Funk-CarPlay etwas später an. Gilt für alle Designs.": "If the lyrics run early, choose further right. Sound over wireless CarPlay arrives a little later. Applies to all designs.","Andere Zeilen": "Other lines","Zündung an": "Ignition on","Beim Start und wenn das iPhone sich verbindet.": "At start and when the iPhone connects.","Antippen spielt den Start-Ton einmal zur Probe.": "Tapping plays the start sound once as a test.","Handy": "Phone","Nach „Zündung an“ öffnet CarPlay einmal von selbst, außer du tippst vorher.": "After “ignition on”, CarPlay opens once by itself unless you tap first.","Standort (GPS)": "Location (GPS)","Tempo und Fahrt brauchen den Standort.": "Speed and trip need your location.","Fahrt zurücksetzen?": "Reset trip?","Zurücksetzen": "Reset","Zeit und Strecke fangen wieder bei null an.": "Time and distance start again from zero.","Bildschirm": "Screen","Helligkeit senken braucht einmal das Recht „Systemeinstellungen ändern“.": "Dimming needs the “Modify system settings” permission once.","Erste Zeile vom Song": "First line of the song","Hier steht die Zeile, die gerade läuft": "This is the line playing right now","und darunter schon die nächste": "and below it the next one","Verbindung": "Connection","Diese Fahrt": "This trip","Beginnt nach jeder Pause über 5 Minuten neu.": "Starts over after any break longer than 5 minutes."};
+var EN_MUSTER = [[/^Einrichtung: noch (\d+) Schritte?$/, "Setup: $1 left"],[/^(\d+) von (\d) erledigt$/, "$1 of $2 done"],[/^(\d+) aus$/, "$1 off"],[/^Design „(.+)“$/, "Design “$1”"],[/^Farben wie im Design „(.+)“$/, "Colors as in design “$1”"],[/^Auf „(.+)“ zurücksetzen$/, "Reset to “$1”"],[/^Gilt nur für das Design „(.+)“\.$/, "Applies to design “$1” only."],[/^Aktuelle Zeile · Design „(.+)“$/, "Current line · design “$1”"],[/^Version (\d+) wird geladen$/, "Loading version $1"],[/^(\d+) eigene Sounds auf diesem Radio\.$/, "$1 custom sounds on this radio."],[/^1 eigener Sound auf diesem Radio\.$/, "1 custom sound on this radio."],[/^Oberfläche (\d+)/, "Interface $1"],[/^Noch (\d)× bis Entwicklermodus aus$/, "$1 more taps to turn off developer mode"],[/^Noch (\d)× bis Entwicklermodus$/, "$1 more taps to developer mode"],[/ \(fest\)/, " (pinned)"],[/ · geprüft /, " · checked "],[/ \(vermutet\)$/, " (assumed)"],[/^1 Handy$/, "1 phone"],[/^(\d+) Handys$/, "$1 phones"],[/ · verbunden$/, " · connected"],[/^„(.+)“ entfernen\?$/, "Remove “$1”?"],[/^„(.+)“ löschen\?$/, "Delete “$1”?"],[/^Kein Empfang seit (\d+) s$/, "No signal for $1 s"],[/^Empfang · /, "Signal · "]];
 function tx(s) {
   if (SPRACHE !== 'en' || typeof s !== 'string' || !s) return s;
   if (EN.hasOwnProperty(s)) return EN[s];
@@ -491,7 +542,8 @@ function hexMix(hex, f) {
 var night = false, albumColor = null;
 // Der Look kommt aus dem aktiven Design (designLook im Baukasten), deine Anpassungen gelten pro Design (lookPref).
 var LOOK = null;
-function applyAccent() {
+function applyAccent() { try { lookSetzen(); } catch (e) { designKaputt(e); } }
+function lookSetzen() {
   var L = aktuellerLook();
   var base = (albumAn() && albumColor) ? albumColor : L.accent;
   var c = night && base.charAt(0) === '#' ? hexMix(base, 0.7) : base;
@@ -507,6 +559,17 @@ function applyAccent() {
   var lc = L.lyrColor, lyr = lc === 'white' ? '#FFF' : lc === 'accent' ? c : lc === 'album' ? (albumColor || c) : lc;
   LOOK = L;
   wendeLookAn(document.documentElement, L, c, lyr);
+  menueFarben(L);
+}
+/* Karten im Menü passend zur Schrift des Designs (ab Oberfläche 34): bei Bernstein warm statt grau. Nur im Menü, der Startbildschirm
+   bleibt, wie er ist. Weiße Schrift: die eingebauten Grautöne wie bisher */
+function menueFarben(L) {
+  var el = $('sheet'); if (!el) return;
+  var weiss = String(L.text).toUpperCase() === '#FFFFFF', t = rgbOf(L.text), b = rgbOf(L.background === 'color' ? L.bg : '#000000');
+  var mix = function (f) { return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(b[i] + (t[i] - b[i]) * f); }).join(',') + ')'; };
+  el.style.setProperty('--card', weiss ? '' : mix(0.08));
+  el.style.setProperty('--card2', weiss ? '' : mix(0.14));
+  el.style.setProperty('--line', weiss ? '' : 'rgba(' + t.join(',') + ',.12)');
 }
 // Anpassungen pro Design: beim Original die bisherigen Schlüssel (für dich ändert sich nichts), sonst mit der Design-Kennung davor
 var LOOK_PREFS = { accent: 'accent', glow: 'glow', glowPulse: 'pulse', lyrColor: 'lyrColor', lyrDim: 'lyrDim', karaoke: 'karaoke', bg: 'background' };
@@ -587,6 +650,29 @@ function parseL(o) {
   if (!out.l.length && o.plainLyrics) o.plainLyrics.split('\n').forEach(function (x) { if (out.l.length || x.trim()) out.l.push(x.trim()); });
   return out;
 }
+/** Lyrics merken. Ist der Speicher der WebView voll (rund 5 MB), fliegt das älteste Viertel raus, sonst kämen neue Songs nie mehr hinein */
+function lyrMerken(key, p) {
+  p.at = Date.now();   // steht immer hinten, so liest lyrAufraeumen das Datum ohne den ganzen Text
+  var t = JSON.stringify(p);
+  for (var i = 0; i < 3; i++) {
+    try { localStorage.setItem('lyr:' + key, t); return true; } catch (e) { if (!lyrAufraeumen()) return false; }
+  }
+  return false;
+}
+function lyrAufraeumen() {
+  var l = [], i, k, m;
+  try {
+    for (i = 0; i < localStorage.length; i++) {
+      k = localStorage.key(i); if (k.indexOf('lyr:') !== 0) continue;
+      m = /"at":(\d+)\}$/.exec(localStorage.getItem(k) || ''); l.push([m ? +m[1] : 0, k]);   // ohne Datum: vor Oberfläche 35 gemerkt
+    }
+    l.sort(function (a, b) { return a[0] - b[0]; });
+    l = l.slice(0, Math.ceil(l.length / 4));
+    l.forEach(function (x) { localStorage.removeItem(x[1]); });
+  } catch (e) { return 0; }
+  if (l.length) A.cmd('log', 'Lyrics-Speicher voll: ' + l.length + ' alte Songs entfernt');
+  return l.length;
+}
 function lyricsFor(sp, online) {
   if (!sp || !sp.has || !sp.title) { LY.key = ''; LY.state = 'none'; return; }
   var key = (sp.artist || '') + '|' + sp.title;
@@ -613,7 +699,7 @@ function lyricsFor(sp, online) {
         LY.state = 'nolyr';
         // Nur merken, wenn alle Suchen durchkamen; nach einem Aussetzer (z. B. Bridge) in 20 s nochmal probieren
         if (lastErr) { LY.retry = true; LY.failAt = Date.now(); }
-        else try { localStorage.setItem('lyr:' + key, JSON.stringify({ t: [], l: [], synced: false, instr: false, at: Date.now() })); } catch (e) {}
+        else lyrMerken(key, { t: [], l: [], synced: false, instr: false });
       }
       return;
     }
@@ -622,7 +708,7 @@ function lyricsFor(sp, online) {
       if (r.code !== 200) return next(i + 1);
       var o = JSON.parse(r.body), hit = tries[i].one ? (hasL(o) ? o : null) : pickL(o, dur);
       if (!hit) return next(i + 1);
-      var p = parseL(hit); try { localStorage.setItem('lyr:' + key, JSON.stringify(p)); } catch (e) {}
+      var p = parseL(hit); lyrMerken(key, p);
       if (key !== LY.key) return;
       LY.p = p; LY.state = p.l.length ? 'ready' : (p.instr ? 'instr' : 'nolyr');
     }).catch(function (e) { lastErr = e; next(i + 1); });
@@ -698,7 +784,7 @@ var DAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag'
 var MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 var DAYS_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 var MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-var route = 'home', lastBt = null, lastArt = '';
+var route = 'home', lastBt = null, btWeg = 0, lastArt = '';
 
 function clock() {
   var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
@@ -717,36 +803,77 @@ function setRoute(r) {
 
 // Aufwachen (Zündung an), ab Oberfläche 19: kein Startbildschirm und kein Lichtlauf mehr (11.11.2026).
 // Nur der Start-Klang, dann gleich der Startbildschirm des Designs. CarPlay öffnet sich (wenn eingestellt) einmal von selbst,
-// außer man tippt vorher selbst etwas. Höchstens einmal in 5 Minuten, falls die Oberfläche kurz danach neu lädt.
-var cpAutoAb = 0, ruhigBis = 0;
+// außer man tippt vorher selbst etwas.
+// Ab App 5.18 weiß das Radio, ob ein Handy da ist (bt.da). Bei „nein“ wartet CarPlay bis zu einer Minute aufs Handy, statt eine leere
+// CarPlay-App zu zeigen. Bei „unbekannt“ und älteren Apps geht es wie bisher auf, der Knopf geht immer.
+var cpAutoAb = 0, ruhigBis = 0, CP_WARTEN = 60000;   // cpAutoAb zählt mit performance.now(), CarPlay stellt gern die Uhr
+/** App-Version mindestens gross.klein? */
+function appAb(gross, klein) { var v = String(st && st.v || '').split('.'); return +v[0] > gross || (+v[0] === gross && +v[1] >= klein); }
 function aufwachen(test) {
   var frisch = A.cmd('startDone', '') !== 'schon';   // ab App 5.3: „schon“ = die App hat den Klang selbst gespielt oder der Start ist verfallen
   closeSheets(); setRoute('home');
   if (!frisch && !test) return;
+  // Ab App 5.3 zählt die App selbst, ein Start pro Hochfahren. Die 5 Minuten hier schluckten Klang und CarPlay, wenn die Zündung nur kurz aus war
   var jetzt = Date.now(), zuletzt = +pref('startZuletzt', '0') || 0;
-  if (Math.abs(jetzt - zuletzt) < 5 * 60000) return;
+  if (!appAb(5, 3) && Math.abs(jetzt - zuletzt) < 5 * 60000) return;
   setPref('startZuletzt', String(jetzt));
   A.cmd('sound', 'start');
-  ruhigBis = jetzt + 3000; lastBt = false;   // „iPhone verbunden“ erst nach dem Start-Klang
-  cpAutoAb = on('autoCarplay', '1') ? jetzt + 2500 : 0;
+  ruhigBis = jetzt + 3000; lastBt = false; btWeg = 0;   // „iPhone verbunden“ erst nach dem Start-Klang
+  cpAutoAb = on('autoCarplay', '1') ? performance.now() + 2500 : 0;
 }
+document.addEventListener('keydown', function () { document.documentElement.classList.add('tasten'); }, true);   // Rahmen um den gewählten Knopf nur bei Tasten
+document.addEventListener('touchstart', function () { document.documentElement.classList.remove('tasten'); }, true);
 document.addEventListener('touchstart', function () { cpAutoAb = 0; }, true);   // selbst getippt: kein CarPlay von selbst
 function cpAutoTick(s) {
-  if (!cpAutoAb || Date.now() < cpAutoAb) return;
+  var seit = performance.now() - cpAutoAb;
+  if (!cpAutoAb || seit < 0) return;
+  var frei = route === 'home' && !sheetStack.length && s.vorn !== false && s.carplay && s.carplay.comp;
+  if (frei && s.bt && s.bt.da === 'nein') { if (seit >= CP_WARTEN) cpAutoAb = 0; return; }
   cpAutoAb = 0;
-  if (route === 'home' && !sheetStack.length && s.vorn !== false && s.carplay && s.carplay.comp) A.cmd('openCarplay', '');
+  if (frei) A.cmd('openCarplay', '');
 }
 
+/* Play oder Pause (ab Oberfläche 35, 26.12.2026): Beim Tippen wechselt das Zeichen sofort und hält, bis die App dasselbe meldet, höchstens PLAY_HALT.
+   Verlässlich sind Songs aus Spotify und vom iPhone, sonst das Feld media.laeuft der App. Fehlt es, sagt nur die Mediensitzung von CarPlay etwas,
+   und ob die stimmt, ist nicht belegt: Dann behält der Knopf nach dem Tippen seinen eigenen Stand, bis sich dort etwas ändert. */
+var PLAY_TIPP = null, PLAY_HALT = 3000;
+function playQuelle(s) {
+  var sp = s.sp, m = s.media, sitzung = sp.src === 'media';
+  if (sp.has && !sitzung) return { an: !!(sp.linked && sp.playing), sicher: true };
+  if (m && typeof m.laeuft === 'boolean') return { an: m.laeuft, sicher: true };
+  return { an: sitzung ? !!sp.playing : !!s.zPlaying, sicher: false };
+}
+function playStand(s, jetzt) {
+  var q = playQuelle(s), t = PLAY_TIPP, alt = t && jetzt - t.seit;
+  if (!t) return q.an;
+  if (q.an !== t.vorher && q.an === t.an) PLAY_TIPP = null;                                    // die App ist nachgekommen
+  else if (!(alt >= 0 && alt < PLAY_HALT) && (q.sicher || q.an !== t.vorher)) PLAY_TIPP = null;   // sie widerspricht noch immer: Sie hat recht
+  return PLAY_TIPP ? t.an : q.an;
+}
+function playZeigen(s) {
+  var pl = playStand(s, Date.now()), pi = $('playIc'); if (pi.dataset.p === String(pl)) return;
+  pi.dataset.p = String(pl); playZeichen(pi, pl); $('play').setAttribute('aria-label', tx(pl ? 'Pause' : 'Abspielen'));
+}
+function playTippen() {
+  if (st) { var t = Date.now(); PLAY_TIPP = { an: !playStand(st, t), vorher: playQuelle(st).an, seit: t }; playZeigen(st); }
+  A.cmd('toggle', '');
+}
 function renderHome() {
   var s = st, sp = s.sp;
   var brand = pref('title', TITEL_STD).toUpperCase();
   setTxt('hBrand', brand); setTxt('sBrand', brand);
-  setTxt('btTxt', !s.bt.on ? tx('Bluetooth aus') : s.bt.conn ? (s.bt.name || 'iPhone') + ' ' + tx('verbunden') : tx('iPhone nicht verbunden'));
-  $('btDot').style.background = s.bt.conn ? 'var(--accent)' : 'var(--ter)';
-  if (Date.now() >= ruhigBis) { if (lastBt === false && s.bt.conn) A.cmd('sound', 'connect'); lastBt = s.bt.conn; }
-  var m = Math.floor(s.trip.ms / 60000);
-  setTxt('hTrip', Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') + ' h · ' + komma(s.trip.km.toFixed(1)) + ' km');
-  setTxt('cpTxt', tx(s.carplay.comp ? 'Zurück zu CarPlay' : 'CarPlay einrichten'));
+  // Verbunden heißt Bluetooth oder OneOfOne: Bei manchen Radios läuft Bluetooth an Android vorbei
+  var ueberApp = !!(s.bridge && s.bridge.conn), verb = s.bt.conn || ueberApp, jetzt = Date.now();
+  var hName = s.bt.conn && !(ueberApp && s.bt.handy === false) && s.bt.name || 'iPhone';   // nicht der OBD-Stecker, wenn das iPhone da ist
+  setTxt('btTxt', verb ? hName + ' ' + tx('verbunden') : tx(s.bt.on ? 'iPhone nicht verbunden' : 'Bluetooth aus'));
+  $('btDot').style.background = verb ? 'var(--accent)' : 'var(--ter)';
+  if (jetzt >= ruhigBis) {   // Klang nur, wenn es wirklich weg war, nicht nach jedem kurzen Aussetzer der Verbindung
+    if (verb && lastBt === false && Math.abs(jetzt - btWeg) > 30000) A.cmd('sound', 'connect');
+    if (!verb && lastBt) btWeg = jetzt;
+    lastBt = !!verb;
+  }
+  setTxt('hTrip', fahrtText());
+  show('toCarplay', s.carplay.comp);   // ohne CarPlay-App kein Knopf, auswählen geht unter „Anpassen“
 
   var lyrOn = on('homeLyrics', '0');
   $('lyrDot').style.background = lyrOn ? 'var(--accent)' : 'var(--ter)';
@@ -756,9 +883,11 @@ function renderHome() {
 
   // Ab Oberfläche 28 (App 5.9): Lyrics kommen über das iPhone. Noch nicht eingerichtet: der Knopf führt zum Leitweg, auch ohne Internet am Radio
   var calm = !s.online && !sp.has, neu = lyricsNeu(), bereit = lyricsBereit();
-  show('spLink', neu ? !bereit : !sp.linked && s.online); show('progRow', sp.linked && sp.has && sp.dur > 0);
+  var spaeter = neu && !bereit && on('lyrWeg', '0');   // „Nicht jetzt“: kein Hinweis mehr, „Anpassen → Lyrics“ bleibt
+  show('spRow', neu ? !bereit && !spaeter : !sp.linked && s.online); show('spNein', neu); show('progRow', sp.linked && sp.has && sp.dur > 0);
   if (neu) setTxt('spLink', tx('Lyrics einrichten'));
-  if (neu && !bereit) { setTxt('sTitle', tx('Noch keine Lyrics')); setTxt('sArtist', tx('Einmal einrichten, dauert eine Minute')); }
+  if (spaeter) { setTxt('sTitle', ''); setTxt('sArtist', ''); }
+  else if (neu && !bereit) { setTxt('sTitle', tx('Noch keine Lyrics')); setTxt('sArtist', tx('Einmal einrichten, dauert eine Minute')); }
   else if (calm) { setTxt('sTitle', ''); setTxt('sArtist', ''); }
   else if (!sp.linked && neu) { setTxt('sTitle', tx('Nichts läuft')); setTxt('sArtist', tx('Musik am iPhone starten')); }
   else if (!sp.linked) { setTxt('sTitle', tx('Spotify noch nicht verbunden')); setTxt('sArtist', ''); }
@@ -770,12 +899,7 @@ function renderHome() {
     $('barFill').style.width = sp.dur ? (sp.pos / sp.dur * 100).toFixed(1) + '%' : '0';
   }
   $('sTitle').parentNode.classList.toggle('leer', !$('sTitle').textContent && !$('sArtist').textContent);
-  var pi = $('playIc'), pl = sp.has ? !!(sp.linked && sp.playing) : !!s.zPlaying;
-  if (pi.dataset.p !== String(pl)) {
-    pi.dataset.p = String(pl);
-    pi.innerHTML = pl ? '<rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/>' : '<path d="M7.5 4.5l12 7.5-12 7.5z"/>';
-    $('play').setAttribute('aria-label', tx(pl ? 'Pause' : 'Abspielen'));
-  }
+  playZeigen(s);
   if (lyrOn || on('lyrics', '1')) lyricsFor(sp, s.online);
   if (showLyr) {
     var L = lyricLine(sp);
@@ -784,16 +908,32 @@ function renderHome() {
     else if (LY.state === 'nolyr') { setTxt('lPrev', ''); setTxt('lCur', tx('Keine Lyrics zu diesem Song')); setTxt('lNext', sp.title + ' · ' + sp.artist); }
     else if (LY.state === 'instr') { setTxt('lPrev', ''); setTxt('lCur', 'Instrumental'); setTxt('lNext', sp.title); }
     else if (L) { setTxt('lPrev', L.prev); setTxt('lCur', L.cur); setTxt('lNext', L.next); }
+    lyrPassen();
   }
   if (sp.art !== lastArt) { lastArt = sp.art; albumColor = null; applyAccent(); pickAlbumColor(sp.art); $('bgArt').style.backgroundImage = sp.art ? 'url("' + sp.art + '")' : 'none'; $('sCover').style.backgroundImage = sp.art ? 'url("' + sp.art + '")' : ''; }
 
-  var p = s.perm, missing = (!p.home ? 1 : 0) + (!(neu ? bereit : p.spotify) ? 1 : 0) + (!s.carplay.comp ? 1 : 0), tempo = tempoProblem(s);
+  var tempo = tempoProblem(s), offen = offeneSchritte(s, tempo), missing = tempo && offen[0] === 'tempo' ? 0 : offen.length, weg = pref('pilleWeg', '');
   if (tempo === 'erlauben' && !TACHO.gefragt && route === 'home') { TACHO.gefragt = true; A.cmd('perm', 'auto'); }   // einmal pro Start von selbst fragen
-  show('setupPill', route === 'home' && new Date().getFullYear() >= 2025 && !(obenBelegt && !missing && !tempo));
+  show('setupPill', route === 'home' && new Date().getFullYear() >= 2025 && !(obenBelegt && !missing && !tempo) && (offen.length ? pilleNeu(offen, weg) : !weg));
+  show('setupX', offen.length);
   setTxt('setupTxt', tx(tempo && !missing ? (tempo === 'aus' ? 'Tempo: Standort ist aus' : 'Tempo: Standort erlauben')
     : missing ? 'Einrichtung: noch ' + missing + (missing === 1 ? ' Schritt' : ' Schritte') : 'Einrichtung abgeschlossen'));
   $('setupDot').classList.toggle('pulse', missing > 0 || !!tempo);
   PILLE_TEMPO = !missing && tempo;
+}
+/** Was die Pille oben anmahnt. CarPlay zählt nicht mehr: Ohne CarPlay-App gibt es dort nichts zu tun */
+function offeneSchritte(s, tempo) {
+  var r = [];
+  if (!s.perm.home) r.push('home');
+  if (!(lyricsNeu() ? lyricsBereit() || on('lyrWeg', '0') : s.perm.spotify)) r.push('lyrics');
+  return r.length || !tempo ? r : ['tempo'];
+}
+// Mit dem × weggetippt bleibt weg (Pref pilleWeg), nur ein neuer Punkt bringt die Pille zurück
+function pilleNeu(offen, weg) { return offen.some(function (x) { return (',' + weg + ',').indexOf(',' + x + ',') < 0; }); }
+function pilleAusblenden() {
+  var weg = pref('pilleWeg', '');
+  offeneSchritte(st, tempoProblem(st)).forEach(function (x) { if (pilleNeu([x], weg)) weg += (weg ? ',' : '') + x; });
+  setPref('pilleWeg', weg); renderHome();
 }
 /* Tempo ohne Standort (ab Oberfläche 32, Test auf einem fremden Radio am 15.12.2026: Tempo blieb leer, niemand wurde gefragt).
    Nur wenn das Design ein Tempo zeigt: „erlauben“ = Standort nicht erlaubt, „aus“ = Standort im System aus (ab App 5.13) */
@@ -803,6 +943,7 @@ function tempoProblem(s) {
   if (!s.perm.loc) return 'erlauben';
   return s.gps && s.gps.an === false ? 'aus' : '';
 }
+function gpsBeheben() { if (!st.perm.loc) A.cmd('perm', ''); else if (st.gps && st.gps.an === false) A.cmd('standortEin', ''); }
 function tempoBeheben() { A.cmd(PILLE_TEMPO === 'aus' ? 'standortEin' : 'perm', ''); }
 /** Diagnose: woran das Tempo hängt */
 function gpsText() {
@@ -820,7 +961,7 @@ function songOptionen() { var o = {}; (DESIGN.widgets || []).forEach(function (w
 function bindHome() {
   $('prev').onclick = function () { A.cmd('prev', ''); };
   $('next').onclick = function () { A.cmd('next', ''); };
-  $('play').onclick = function () { A.cmd('toggle', ''); };
+  $('play').onclick = playTippen;
   $('bar').onclick = function (e) {
     if (!st || !st.sp.dur) return;
     var r = this.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
@@ -835,9 +976,12 @@ function bindHome() {
   };
   $('appsBtn').onclick = showApps;
   $('setBtn').onclick = showSettings;
+  $('setupX').onclick = function (e) { e.stopPropagation(); pilleAusblenden(); };
+  $('spNein').onclick = function () { setPref('lyrWeg', '1'); renderHome(); toast('Einrichten geht jederzeit unter „Anpassen → Lyrics“'); };
   $('setupPill').onclick = function () { if (PILLE_TEMPO) tempoBeheben(); else showSetup(); };
   $('dateWarn').onclick = function () { A.cmd('dateSettings', ''); };
-  $('shBack').onclick = sheetBack;
+  $('shBack').onclick = function () { if (sheetStack.length && sheetStack[0].seite) closeSheets(); else sheetBack(); };   // mit Seitenleiste immer „Fertig“
+  $('shUp').onclick = sheetBack;
 }
 
 // ------------------------------------------------------------------ Listen im iOS-Stil
@@ -850,12 +994,27 @@ function renderSheet() {
   var top = sheetStack[sheetStack.length - 1];
   if (!top) { show('sheet', false); sheetRefresh = null; return; }
   show('sheet', true);
+  // Ab Oberfläche 34: Liegt unten ein Bereich von „Anpassen“, steht links die Seitenleiste, oben links „‹ Eltern“, rechts immer „Fertig“
+  var seite = sheetStack[0].seite, tief = sheetStack.length > 1;
+  $('sheet').classList.toggle('mitSeite', !!seite);
+  show('shSide', !!seite);
+  if (seite) zeichneNav(seite);
+  show('shUp', !!seite && tief);
+  if (seite && tief) setTxt('shUpTxt', tx(sheetStack[sheetStack.length - 2].title));
   setTxt('shTitle', tx(top.title));
-  setTxt('shBackTxt', tx(sheetStack.length > 1 ? 'Zurück' : 'Fertig'));
+  setTxt('shBackTxt', tx(tief && !seite ? 'Zurück' : 'Fertig'));
   $('shBody').innerHTML = typeof top.html === 'function' ? top.html() : top.html;
   $('shBody').scrollTop = 0;
   if (top.bind) top.bind();
   sheetRefresh = top.refresh || null;
+}
+/** Seite neu zeichnen, ohne nach oben zu springen (nach einem Schalter oder einer Farbe) */
+function seiteNeu() {
+  var top = sheetStack[sheetStack.length - 1], y = $('shBody').scrollTop;
+  if (!top) return;
+  $('shBody').innerHTML = typeof top.html === 'function' ? top.html() : top.html;
+  if (top.bind) top.bind();
+  $('shBody').scrollTop = y;
 }
 function sheetBack() { sheetStack.pop(); renderSheet(); }
 function closeSheets() { sheetStack = []; renderSheet(); }
@@ -893,77 +1052,176 @@ function listSheet(title, groupsFn) {
 function onOff(k, d) { return on(k, d) ? 'An' : 'Aus'; }
 function okOr(b, todo) { return b ? '✓ Erledigt' : todo; }
 
-function showSettings() { if (window.__demoAnpassen) return window.__demoAnpassen();
-  listSheet('Anpassen', function () {
-    return group('Aussehen', [
-      { l: 'Design', v: function () { return dn(DESIGN); }, nav: true, go: showDesigns },
-      { l: 'Farben & Leuchten', v: lookSummary, nav: true, go: showLook },
-      { l: 'Widgets', v: function () { var n = DESIGN.widgets.filter(widgetAus).length; return n ? n + ' aus' : 'Alle an'; }, nav: true, go: showWidgets },
-      { l: 'Schnellstart', v: function () { var n = schnellstart().length; return n ? n + (n === 1 ? ' App' : ' Apps') : 'Keine'; }, nav: true, go: showQuick },
-      { l: 'Text oben links', v: function () { return pref('title', TITEL_STD); }, nav: true, go: editTitle },
-      { l: 'Dein Name', v: function () { return pref('name', '') || 'Keiner'; }, nav: true, go: editName },
-      { l: 'Nachts Helligkeit senken', toggle: 'autoBright', def: '0', after: function () { if (on('autoBright', '0') && !st.perm.write) A.cmd('writePerm', ''); night = !night; checkNight(st); } }
-    ]) +
-    // Ab Oberfläche 28: „Lyrics“ zeigt die Quelle. „Spotify“ (am Radio) nur noch, wenn angemeldet oder im Entwicklermodus
-    // Ab Oberfläche 30: auch, wenn eine eigene Spotify-Client-ID gesetzt ist (Premium-Kunden mit eigener Spotify-App), damit sie sich am Radio anmelden können
-    group('Musik & CarPlay', (lyricsNeu() ? [{ l: 'Lyrics', v: lyricsQuelleText, nav: true, go: showLyricsEinrichten }] : []).concat(
-      !lyricsNeu() || st.perm.spotify || entw() || (st.sp && st.sp.cid) ? [
-        { l: 'Spotify', v: function () { return st.perm.spotify ? '✓ ' + (st.sp.user || 'Verbunden') : 'Verbinden'; }, nav: true, go: function () { if (st.perm.spotify) confirmSheet('Spotify abmelden?', 'Abmelden', function () { A.cmd('spotifyLogout', ''); }); else A.cmd('spotifyLogin', ''); } }
-      ] : []).concat([
-      { l: 'CarPlay-App', v: function () { return st.carplay.label || 'Nicht gefunden'; }, nav: true, go: function () { pickCarplay(); } },
-      { l: 'CarPlay beim Start öffnen', toggle: 'autoCarplay', def: '1' }
-    ]).concat(st.phones ? [{ l: 'Handy koppeln', v: function () { var n = st.phones.length; return n ? n + (n === 1 ? ' Handy' : ' Handys') : ''; }, nav: true, go: showPair }] : [])) +
-    group('Radio', [
-      // Ab App 4.4 kennt die App eigene Sounds (st.sounds), dann gibt es ein eigenes Menü. Ältere Apps: der Schalter wie bisher
-      st.sounds ? { l: 'Töne', v: toneSummary, nav: true, go: showTones }
-        : { l: 'Töne', toggle: 'sound', def: '1', after: function () { if (on('sound', '1')) A.cmd('sound', 'connect'); } },
-      { l: 'Sprache', v: function () { return { de: 'Deutsch', en: 'English' }[pref('lang', '')] || 'Automatisch'; }, nav: true, go: showLang },
-      { l: 'Systemleiste ausblenden', toggle: 'immersive', def: '1', after: function () { A.cmd('applyWindow', ''); } },
-      { l: 'Tacho', v: tachoText, nav: true, go: showTacho },
-      { l: 'Fahrt zurücksetzen', nav: true, go: function () { A.cmd('resetTrip', ''); toast('Fahrt zurückgesetzt'); } },
-      { l: 'Einrichtung', v: function () { return setupCount(); }, nav: true, go: showSetup },
-      { l: 'Weitere Einstellungen', nav: true, go: showSystem }
-    ]) +
-    group('Updates', [
-      { l: 'Jetzt nach Updates suchen', v: function () { return 'Version ' + window.UI_N + ' · App ' + st.v; }, nav: true, go: function () { A.cmd('checkLive', ''); toast('Suche nach neuer Version …'); } }
-    ].concat(entw() ? [{ l: 'Bastelmodus (Updates alle 5 s)', toggle: 'liveFast', def: '0' }] : []).concat([
-      { l: 'Diagnose', nav: true, go: showDiag }
-    ]), entw() ? 'Bastelmodus nur, wenn wir live dran schrauben. Im Alltag sucht das Radio beim Start und alle 30 Minuten nach Updates.'
-      : 'Das Radio sucht beim Start und alle 30 Minuten nach Updates.');
+/* Anpassen ab Oberfläche 34 (21.12.2026, Entwurf C): links die Seitenleiste mit sieben Bereichen, rechts die Einstellungen.
+   Jede Einstellung steht nur an einer Stelle. Die Prefs und ihre Schlüssel sind dieselben wie vorher, nur der Platz im Menü ist neu.
+   Reihenfolge: erst das Erlebnis (Aussehen, Lyrics, Töne), dann Fahrt, Verbindungen, Radio, ganz unten Updates & Hilfe.
+   Auf jeder Seite steht oben, was man oft ändert, unten, was man einmal einrichtet, und die Technik */
+var BEREICH_SYMBOL = {
+  aussehen: '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.7-.8 1.7-1.6 0-1.3-1-1.5-1-2.6 0-.9.7-1.5 1.6-1.5H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10" cy="7.3" r="1"/><circle cx="15" cy="7.6" r="1"/>',
+  lyrics: '<path d="M4 6.5h12M4 11.5h16M4 16.5h9"/><path d="M17 14.5v5"/><circle cx="15.6" cy="19.4" r="1.5"/>',
+  toene: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4"/>',
+  carplay: '<rect x="7" y="2.8" width="10" height="18.4" rx="2.6"/><path d="M10.8 18h2.4"/>',
+  fahrt: '<path d="M4.6 17.5a8.3 8.3 0 1 1 14.8 0"/><path d="M12 13.6l3.8-3.8"/><circle cx="12" cy="13.6" r="1.3"/>',
+  radio: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+  updates: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.6 4.2v4.4h-4.4"/>'
+};
+var BEREICHE = [
+  { id: 'aussehen', t: 'Aussehen', seite: seiteAussehen },
+  { id: 'lyrics', t: 'Lyrics', seite: seiteLyrics },
+  { id: 'toene', t: 'Töne', seite: seiteToene },
+  { id: 'fahrt', t: 'Fahrt', seite: seiteFahrt },
+  { id: 'carplay', t: 'CarPlay & Handy', seite: seiteCarplay },
+  { id: 'radio', t: 'Radio', seite: seiteRadio },
+  { id: 'updates', t: 'Updates & Hilfe', seite: seiteUpdates }
+];
+function showSettings() { if (window.__demoAnpassen) return window.__demoAnpassen(); zeigeBereich('aussehen'); }
+/** Öffnet einen Bereich: Er ersetzt alles, was rechts offen war (wie ein Tipp in der Seitenleiste) */
+function zeigeBereich(id) {
+  var b = BEREICHE.filter(function (x) { return x.id === id; })[0] || BEREICHE[0];
+  sheetStack = [{ title: b.t, seite: b.id, html: function () { ROWS = {}; return b.seite(); }, bind: bindSeite, refresh: refreshRows }];
+  renderSheet();
+}
+function zeichneNav(aktiv) {
+  var nav = $('shNav');
+  nav.innerHTML = BEREICHE.map(function (b) {
+    return '<button class="nav' + (b.id === aktiv ? ' on' : '') + (b.id === 'updates' ? ' hinten' : '') + '" data-b="' + b.id + '"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + BEREICH_SYMBOL[b.id] + '</svg></span>' + esc(tx(b.t)) + '</button>';
+  }).join('');
+  Array.prototype.forEach.call(nav.querySelectorAll('.nav'), function (el) { el.onclick = function () { zeigeBereich(el.dataset.b); }; });
+}
+/** Zeilen, Segmente, Farbfelder und den Farbregler einer Seite anschließen */
+function bindSeite() {
+  bindRows(); refreshRows();
+  Array.prototype.forEach.call($('shBody').querySelectorAll('[data-k]'), function (b) {
+    b.onclick = function () {
+      setPref(b.dataset.k, b.dataset.v);
+      if (b.dataset.k === lookKey('lyrColor') && b.dataset.v === 'album' && st && st.sp.art) { lastArt = ''; }
+      if (b.dataset.k === 'sndVol') A.cmd('soundTest', 'start');   // Lautstärke gleich hören
+      applyAccent(); seiteNeu();
+    };
   });
+  var h = $('shBody').querySelector('input.hue');
+  if (h) {
+    h.oninput = function () { setPref('hue', h.value); setPref(lookKey('accent'), hueHex(+h.value).toUpperCase()); applyAccent(); };
+    h.onchange = function () { seiteNeu(); };
+  }
+}
+
+function seiteAussehen() {
+  return group('', [
+    { l: 'Design', v: function () { return dn(DESIGN); }, nav: true, go: showDesigns },
+    { l: 'Farben & Leuchten', v: lookSummary, nav: true, go: showLook }
+  ], 'Farben & Leuchten gelten nur für das gerade gewählte Design.') +
+  group('Startbildschirm', [
+    { l: 'Widgets', v: function () { var n = DESIGN.widgets.filter(widgetAus).length; return n ? n + ' aus' : 'Alle an'; }, nav: true, go: showWidgets },
+    { l: 'Schnellstart', v: function () { var n = schnellstart().length; return n ? n + (n === 1 ? ' App' : ' Apps') : 'Keine'; }, nav: true, go: showQuick }
+  ]) +
+  group('Texte', [
+    { l: 'Text oben links', v: function () { return pref('title', TITEL_STD); }, nav: true, go: editTitle },
+    { l: 'Dein Name', v: function () { return pref('name', '') || 'Keiner'; }, nav: true, go: editName }
+  ]);
+}
+// Lyrics: an/aus, woher sie kommen, Timing (gilt für alle Designs) und ihre Farben (pro Design). Vorher verteilt auf Startbildschirm,
+// „Musik & CarPlay“ und „Farben & Leuchten“. „Spotify“ (am Radio) nur, wenn angemeldet, mit eigener Client-ID oder im Entwicklermodus
+function seiteLyrics() {
+  var lc = lookPref('lyrColor'), lcOwn = lc.charAt(0) === '#' ? lc : '';
+  // An/aus und woher gehören zusammen (ohne Quelle bringt der Schalter nichts), das Spotify-Konto ist selten und steht unten
+  var spotify = !lyricsNeu() || st.perm.spotify || entw() || (st.sp && st.sp.cid) ? [
+      { l: 'Spotify', v: function () { return st.perm.spotify ? '✓ ' + (st.sp.user || 'Verbunden') : 'Verbinden'; }, nav: true, go: function () { if (st.perm.spotify) confirmSheet('Spotify abmelden?', 'Abmelden', function () { A.cmd('spotifyLogout', ''); }); else A.cmd('spotifyLogin', ''); } }
+    ] : [];
+  return lookVorschau() +
+    group('', [{ l: 'Lyrics auf dem Startbildschirm', toggle: 'homeLyrics', def: '0', after: function () { if (on('homeLyrics', '0') && !lyricsBereit()) showLyricsEinrichten(); } }]
+      .concat(lyricsNeu() ? [{ l: 'Woher die Lyrics kommen', v: lyricsQuelleText, nav: true, go: showLyricsEinrichten }] : []),
+      'Der Knopf „Lyrics“ auf dem Startbildschirm schaltet sie auch ein und aus.') +
+    '<div class="lk"><div class="gh">' + tx('Timing') + '</div>' + seg('lyrDelay', '1000', [['Sofort', '0'], ['+0,5 s', '500'], ['+1 s', '1000'], ['+1,5 s', '1500'], ['+2 s', '2000']]) +
+      '<div class="gf">' + tx('Laufen die Lyrics zu früh, weiter rechts wählen. Der Ton kommt über Funk-CarPlay etwas später an. Gilt für alle Designs.') + '</div></div>' +
+    '<div class="lk"><div class="gh">' + esc(tx('Aktuelle Zeile · Design „' + dn(DESIGN) + '“')) + '</div>' + seg(lookKey('lyrColor'), lookDefault('lyrColor'), [['Weiß', 'white'], ['Akzentfarbe', 'accent'], ['Album-Farbe', 'album']]) +
+      '<div style="height:10px"></div>' + swatches(lookKey('lyrColor'), lcOwn) + '<div class="gf">' + tx('Oder eine eigene Farbe antippen.') + '</div></div>' +
+    group('', [{ l: 'Karaoke: Zeile füllt sich im Takt', toggle: lookKey('karaoke'), def: lookDefault('karaoke'), after: applyAccent }]) +
+    '<div class="lk"><div class="gh">' + tx('Andere Zeilen') + '</div>' + seg(lookKey('lyrDim'), lookDefault('lyrDim'), [['Normal', 'orig'], ['Stärker gedimmt', 'more'], ['Heller', 'less']]) + '</div>' +
+    (spotify.length ? group('', spotify) : '');
+}
+// Ab App 4.4 kennt die App eigene Sounds (st.sounds), dann mit Auswahl und Lautstärke. Ältere Apps: nur der Schalter wie bisher
+function seiteToene() {
+  if (!st.sounds) return group('', [{ l: 'Töne', toggle: 'sound', def: '1', after: function () { if (on('sound', '1')) A.cmd('sound', 'connect'); } }]);
+  var n = (st.sounds.lib || []).length;
+  return group('', [{ l: 'Töne', toggle: 'sound', def: '1', after: seiteNeu }], 'Beim Start und wenn das iPhone sich verbindet.') +
+    (on('sound', '1') ? group('Was spielt', TON_NAMEN.map(function (t) {
+      return { l: t[1], v: function () { return tonWahlText(t[0]); }, nav: true, go: function () { showToneChoice(t[0], t[1]); } };
+    }), n ? n + (n === 1 ? ' eigener Sound' : ' eigene Sounds') + ' auf diesem Radio.' : 'Noch keine eigenen Sounds. Du lädst sie mit der Handy-App hoch.') +
+    '<div class="lk"><div class="gh">' + tx('Lautstärke') + '</div>' + seg('sndVol', '1', [['Leise', '0.4'], ['Mittel', '0.7'], ['Laut', '1']]) +
+      '<div class="gf">' + tx('Antippen spielt den Start-Ton einmal zur Probe.') + '</div></div>' : '');
+}
+function seiteCarplay() {
+  return group('', [
+    { l: 'CarPlay beim Start öffnen', toggle: 'autoCarplay', def: '1' }
+  ], 'Nach „Zündung an“ öffnet CarPlay einmal von selbst, außer du tippst vorher.') +
+  group('Verbindung', [
+    { l: 'CarPlay-App', v: function () { return st.carplay.label || 'Nicht gefunden'; }, nav: true, go: function () { pickCarplay(); } }
+  ].concat(st.phones ? [{ l: 'Handy koppeln', v: function () { var n = st.phones.length; return n ? n + (n === 1 ? ' Handy' : ' Handys') : ''; }, nav: true, go: showPair }] : []).concat([
+    { l: 'Bluetooth-Einstellungen', nav: true, go: function () { A.cmd('btSettings', ''); } }
+  ]));
+}
+function fahrtText() {
+  if (!st.trip) return '';
+  var m = Math.floor(st.trip.ms / 60000);
+  return Math.floor(m / 60) + ':' + ('0' + m % 60).slice(-2) + ' h' + (kmBekannt(st) ? ' · ' + komma(st.trip.km.toFixed(1)) + ' km' : '');
+}
+function seiteFahrt() {
+  // Oben nur die Anzeige, ganz unten das Zurücksetzen (löscht, selten nötig: die App fängt nach jeder Pause über 5 min selbst neu an).
+  // Ab Oberfläche 34 mit Rückfrage, vorher war die Fahrt beim ersten Tipp weg
+  return group('', [{ l: 'Diese Fahrt', v: fahrtText }], 'Beginnt nach jeder Pause über 5 Minuten neu.') +
+  group('', [
+    { l: 'Tacho', v: tachoText, nav: true, go: showTacho },
+    { l: 'Standort (GPS)', v: gpsText, nav: true, go: gpsBeheben }
+  ], 'Tempo und Fahrt brauchen den Standort.') +
+  group('', [{ l: 'Fahrt zurücksetzen', nav: true, go: function () {
+    confirmSheet('Fahrt zurücksetzen?', 'Zurücksetzen', function () { A.cmd('resetTrip', ''); toast('Fahrt zurückgesetzt'); }, 'Zeit und Strecke fangen wieder bei null an.');
+  } }]);
+}
+function seiteRadio() {
+  return group('Bildschirm', [
+    { l: 'Nachts Helligkeit senken', toggle: 'autoBright', def: '0', after: function () { if (on('autoBright', '0') && !st.perm.write) A.cmd('writePerm', ''); night = !night; checkNight(st); } },
+    { l: 'Systemleiste ausblenden', toggle: 'immersive', def: '1', after: function () { A.cmd('applyWindow', ''); } }
+  ], 'Helligkeit senken braucht einmal das Recht „Systemeinstellungen ändern“.') +
+  group('', [
+    { l: 'Sprache', v: function () { return { de: 'Deutsch', en: 'English' }[pref('lang', '')] || 'Automatisch'; }, nav: true, go: showLang }
+  ]) +
+  group('System', [
+    { l: 'Android-Einstellungen', nav: true, go: function () { A.cmd('androidSettings', ''); } },
+    { l: 'Original-Oberfläche öffnen', nav: true, go: showHomeApps }
+  ]);
+}
+function seiteUpdates() {
+  return group('', [
+    { l: 'Jetzt nach Updates suchen', v: function () { return 'Version ' + window.UI_N + ' · App ' + st.v; }, nav: true, go: function () { A.cmd('checkLive', ''); toast('Suche nach neuer Version …'); } }
+  ].concat(entw() ? [{ l: 'Bastelmodus (Updates alle 5 s)', toggle: 'liveFast', def: '0' }] : []),
+    entw() ? 'Bastelmodus nur, wenn wir live dran schrauben. Im Alltag sucht das Radio beim Start und alle 30 Minuten nach Updates.'
+      : 'Das Radio sucht beim Start und alle 30 Minuten nach Updates.') +
+  group('', [
+    { l: 'Einrichtung', v: function () { return setupCount(); }, nav: true, go: showSetup },
+    { l: 'Diagnose', nav: true, go: showDiag }
+  ]);
 }
 // Aufwachen nachspielen (für Tests am Mac): wie Zündung an, also Start-Klang und Startbildschirm
 window.__startTest = function () { setPref('startZuletzt', '0'); aufwachen(true); return 'Aufwachen gespielt'; };
 
 // Töne: pro Moment der Piepser, ein eigener Sound oder Zufall. Die Sounds spielt Claude über den Bastel-Zugang aufs Radio
-// (später die Handy-App), die Wahl liegt in Pref snd.<ereignis> ("" oder "0" = Piepser, "*" = Zufall, sonst Kennung).
-var TON_NAMEN = [['start', 'Begrüßung (Zündung an)'], ['connect', 'iPhone verbunden']];
+// (später die Handy-App), die Wahl liegt in Pref snd.<ereignis> ("" oder "0" = Piepser, "*" = Zufall, "-" = kein Ton ab App 5.18, sonst Kennung).
+var TON_NAMEN = [['start', 'Zündung an'], ['connect', 'iPhone verbunden']];
 function tonWahlText(k) {
   var w = pref('snd.' + k, '');
   if (w === '*') return 'Zufall';
+  if (w === '-') return 'Kein Ton';
   var t = (st.sounds.lib || []).filter(function (x) { return x.id === w; })[0];
   return t ? t.name : 'Piepser';
-}
-function toneSummary() { return on('sound', '1') ? tonWahlText('start') : 'Aus'; }
-function showTones() {
-  listSheet('Töne', function () {
-    var n = (st.sounds.lib || []).length;
-    return group('', [{ l: 'Töne', toggle: 'sound', def: '1' }]) +
-      group('Was spielt', TON_NAMEN.map(function (t) {
-        return { l: t[1], v: function () { return tonWahlText(t[0]); }, nav: true, go: function () { showToneChoice(t[0], t[1]); } };
-      }), n ? n + (n === 1 ? ' eigener Sound' : ' eigene Sounds') + ' auf diesem Radio.' : 'Noch keine eigenen Sounds. Du lädst sie mit der Handy-App hoch.') +
-      group('Lautstärke', [['Leise', '0.4'], ['Mittel', '0.7'], ['Laut', '1']].map(function (x) {
-        return { l: x[0], v: function () { return pref('sndVol', '1') === x[1] ? '✓' : ''; }, go: function () { setPref('sndVol', x[1]); refreshRows(); A.cmd('soundTest', 'start'); } };
-      }));
-  });
 }
 function showToneChoice(k, titel) {
   listSheet(titel, function () {
     var row = function (l, wert, info) {
       return { l: l, v: function () { var w = pref('snd.' + k, ''); return w === wert || (wert === '0' && !w) ? '✓' : info || ''; },
-        go: function () { setPref('snd.' + k, wert); refreshRows(); A.cmd('soundTest', wert === '0' || wert === '*' ? k : wert); } };
+        go: function () { setPref('snd.' + k, wert); refreshRows(); if (wert !== '-') A.cmd('soundTest', wert === '0' || wert === '*' ? k : wert); } };
     };
-    return group('', [row('Piepser', '0'), row('Zufall, jedes Mal ein anderer', '*')].concat((st.sounds.lib || []).map(function (t) {
+    return group('', (appAb(5, 18) ? [row('Kein Ton', '-')] : []).concat([row('Piepser', '0'), row('Zufall, jedes Mal ein anderer', '*')], (st.sounds.lib || []).map(function (t) {
       return row(t.name, t.id, komma((t.ms / 1000).toFixed(1)) + ' s');
     })), 'Antippen wählt den Sound und spielt ihn einmal ab.');
   });
@@ -989,15 +1247,6 @@ function entwTippen() {
   toast(entw() ? 'Entwicklermodus an' : 'Entwicklermodus aus');
   renderSheet();
 }
-function showSystem() {
-  listSheet('Weitere Einstellungen', function () {
-    return group('', [
-      { l: 'Bluetooth-Einstellungen', nav: true, go: function () { A.cmd('btSettings', ''); } },
-      { l: 'Android-Einstellungen', nav: true, go: function () { A.cmd('androidSettings', ''); } },
-      { l: 'Original-Oberfläche öffnen', nav: true, go: showHomeApps }
-    ]);
-  });
-}
 function showDiag() {
   listSheet('Diagnose', function () {
     return group('', [
@@ -1005,7 +1254,6 @@ function showDiag() {
       { l: 'System', v: function () { var g = st.geraet; return g ? 'Android ' + g.android + ' (SDK ' + g.sdk + ') · WebView ' + String(g.webview || '?').split('.')[0] + ' · ' + g.breite + '×' + g.hoehe : '–'; } },
       entw() ? { l: 'Versionen', v: function () { return 'Oberfläche ' + window.UI_N + (st.live.pin >= 0 ? ' (fest)' : '') + (st.live.checked ? ' · geprüft ' + st.live.checked : ''); }, nav: true, go: showVersions }
         : { l: 'Versionen', v: function () { return 'Oberfläche ' + window.UI_N + ' · App ' + st.v; } },
-      { l: 'GPS', v: gpsText, nav: true, go: function () { if (!st.perm.loc) A.cmd('perm', ''); else if (st.gps && st.gps.an === false) A.cmd('standortEin', ''); } },
       { l: 'Internet testen', nav: true, go: netTest }
     ].concat(entw() ? [{ l: 'Song-Quelle testen', nav: true, go: showMedia }] : [])
       // Ab App 5.6: Kanal der eigenen Update-Adresse und woher das letzte Update kam (Oberfläche 25)
@@ -1017,7 +1265,7 @@ function showDiag() {
 }
 
 // ------------------------------------------------------------------ Farben & Leuchten (alles optional – Standard ist das Original)
-var LOOK_KEYS = ['accent', 'albumAccent', 'glow', 'glowPulse', 'lyrColor', 'lyrDim', 'karaoke', 'bg'];
+var LOOK_KEYS = ['accent', 'albumAccent', 'glow', 'glowPulse', 'bg'];   // ab Oberfläche 34 ohne die Lyrics-Farben, die stehen unter „Lyrics“
 function lookIsOriginal() { return LOOK_KEYS.every(function (k) { var v = A.pref(k === 'albumAccent' ? k : lookKey(k)); return v === '' || v == null || (k === 'accent' && v.toUpperCase() === String(lookDefault('accent')).toUpperCase()); }); }
 function lookSummary() { return lookIsOriginal() ? 'Wie im Design' : 'Angepasst'; }
 function seg(key, def, opts) {
@@ -1027,48 +1275,30 @@ function seg(key, def, opts) {
 function swatches(key, cur) {
   return '<div class="sws">' + PALETTE.map(function (c) { return '<button class="sw2' + (cur.toUpperCase() === c[1] ? ' on' : '') + '" style="background:' + c[1] + '" data-k="' + key + '" data-v="' + c[1] + '" aria-label="' + esc(c[0]) + '"></button>'; }).join('') + '</div>';
 }
-function lookHtml() {
-  var acc = lookPref('accent'), lc = lookPref('lyrColor'), lcOwn = lc.charAt(0) === '#' ? lc : '';
+/** Vorschau oben auf „Farben & Leuchten“ und „Lyrics“: Uhr, Zeilen und Fortschritt mit dem aktuellen Look, bleibt beim Scrollen stehen */
+function lookVorschau() {
   return '<div class="lk" style="position:-webkit-sticky;position:sticky;top:0;z-index:5;background:var(--bg);padding-bottom:4px;margin-bottom:20px"><div class="list" id="pv" style="padding:18px 20px 16px;display:flex;align-items:center">' +
       '<div class="clk num" style="font-size:64px;font-weight:700;line-height:1;letter-spacing:-2px;width:220px;text-align:center">12:34</div>' +
       '<div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center">' +
-      '<span class="ter lsub lsubp" style="font-size:15px">Erste Zeile vom Song</span>' +
-      '<span class="lcur" id="pvCur" style="margin-top:4px;font-size:24px;font-weight:600">Hier steht die Zeile, die gerade läuft</span>' +
-      '<span class="sec lsub lsubn" style="margin-top:4px;font-size:17px">und darunter schon die nächste</span>' +
-      '<div style="width:300px;height:3px;border-radius:2px;background:rgba(255,255,255,.15);margin-top:12px"><div class="pfill" style="width:45%;height:3px;border-radius:2px;background:var(--accent)"></div></div></div></div></div>' +
+      '<span class="ter lsub lsubp" style="font-size:15px">' + tx('Erste Zeile vom Song') + '</span>' +
+      '<span class="lcur" id="pvCur" style="margin-top:4px;font-size:24px;font-weight:600">' + tx('Hier steht die Zeile, die gerade läuft') + '</span>' +
+      '<span class="sec lsub lsubn" style="margin-top:4px;font-size:17px">' + tx('und darunter schon die nächste') + '</span>' +
+      '<div style="width:300px;max-width:100%;height:3px;border-radius:2px;background:rgba(255,255,255,.15);margin-top:12px"><div class="pfill" style="width:45%;height:3px;border-radius:2px;background:var(--accent)"></div></div></div></div></div>';
+}
+function lookHtml() {
+  var acc = lookPref('accent');
+  return lookVorschau() +
     '<div class="lk"><div class="gh">' + tx('Akzentfarbe') + '</div>' + swatches(lookKey('accent'), acc) +
       '<div style="padding:16px 4px 4px"><input class="hue" type="range" min="0" max="359" value="' + (+pref('hue', '280')) + '" data-hue="accent"></div>' +
       '<div class="gf">' + tx('Regler für jede andere Farbe.') + ' ' + esc(tx('Gilt nur für das Design „' + dn(DESIGN) + '“.')) + '</div></div>' +
     group('', [{ l: 'Akzentfarbe folgt dem Album-Cover', toggle: 'albumAccent', def: '0', after: function () { albumColor = null; lastArt = ''; applyAccent(); } }]) +
     '<div class="lk"><div class="gh">' + tx('Leuchten') + '</div>' + seg(lookKey('glow'), lookDefault('glow'), [['Aus', '0'], ['Sanft', '1'], ['Neon', '2']]) + '</div>' +
     group('', [{ l: 'Leuchten atmet langsam', toggle: lookKey('glowPulse'), def: lookDefault('glowPulse'), after: applyAccent }]) +
-    '<div class="lk"><div class="gh">' + tx('Lyrics – aktuelle Zeile') + '</div>' + seg(lookKey('lyrColor'), lookDefault('lyrColor'), [['Weiß', 'white'], ['Akzentfarbe', 'accent'], ['Album-Farbe', 'album']]) +
-      '<div style="height:10px"></div>' + swatches(lookKey('lyrColor'), lcOwn) + '<div class="gf">' + tx('Oder eine eigene Farbe antippen.') + '</div></div>' +
-    '<div class="lk"><div class="gh">' + tx('Lyrics – andere Zeilen') + '</div>' + seg(lookKey('lyrDim'), lookDefault('lyrDim'), [['Normal', 'orig'], ['Stärker gedimmt', 'more'], ['Heller', 'less']]) + '</div>' +
-    group('', [{ l: 'Karaoke: Zeile füllt sich im Takt', toggle: lookKey('karaoke'), def: lookDefault('karaoke'), after: applyAccent }]) +
-    '<div class="lk"><div class="gh">' + tx('Lyrics – Timing') + '</div>' + seg('lyrDelay', '1000', [['Sofort', '0'], ['+0,5 s', '500'], ['+1 s', '1000'], ['+1,5 s', '1500'], ['+2 s', '2000']]) +
-      '<div class="gf">' + tx('Laufen die Lyrics zu früh, weiter rechts wählen. Der Ton kommt über Funk-CarPlay etwas später an.') + '</div></div>' +
     '<div class="lk"><div class="gh">' + tx('Hintergrund') + '</div>' + seg(lookKey('bg'), lookDefault('bg'), [['Schwarz', 'black'], ['Farbschimmer', 'tint'], ['Album-Cover', 'cover']].concat(designLook(DESIGN).bg.toUpperCase() !== '#000000' ? [['Farbe des Designs', 'color']] : [])) +
       '<div class="gf">' + tx('Album-Cover braucht Internet, sonst bleibt es schwarz.') + '</div></div>' +
-    group('', [{ l: 'Auf „' + dn(DESIGN) + '“ zurücksetzen', go: function () { LOOK_KEYS.forEach(function (k) { setPref(k === 'albumAccent' ? k : lookKey(k), ''); }); setPref('hue', ''); albumColor = null; lastArt = ''; applyAccent(); lookRerender(); toast('Farben wie im Design „' + dn(DESIGN) + '“'); } }]);
+    group('', [{ l: 'Auf „' + dn(DESIGN) + '“ zurücksetzen', go: function () { LOOK_KEYS.forEach(function (k) { setPref(k === 'albumAccent' ? k : lookKey(k), ''); }); setPref('hue', ''); albumColor = null; lastArt = ''; applyAccent(); seiteNeu(); toast('Farben wie im Design „' + dn(DESIGN) + '“'); } }]);
 }
-function lookRerender() { var y = $('shBody').scrollTop; ROWS = {}; $('shBody').innerHTML = lookHtml(); bindLook(); $('shBody').scrollTop = y; }
-function bindLook() {
-  bindRows(); refreshRows();
-  Array.prototype.forEach.call($('shBody').querySelectorAll('[data-k]'), function (b) {
-    b.onclick = function () {
-      setPref(b.dataset.k, b.dataset.v);
-      if (b.dataset.k === lookKey('lyrColor') && b.dataset.v === 'album' && st && st.sp.art) { lastArt = ''; }
-      applyAccent(); lookRerender();
-    };
-  });
-  var h = $('shBody').querySelector('input.hue');
-  if (h) {
-    h.oninput = function () { setPref('hue', h.value); setPref(lookKey('accent'), hueHex(+h.value).toUpperCase()); applyAccent(); };
-    h.onchange = function () { lookRerender(); };
-  }
-}
-function showLook() { openSheet('Farben & Leuchten', function () { ROWS = {}; return lookHtml(); }, bindLook); }
+function showLook() { openSheet('Farben & Leuchten', function () { ROWS = {}; return lookHtml(); }, bindSeite, refreshRows); }
 function showDesigns() {
   listSheet('Design', function () {
     var zeile = function (d) { return { l: dn(d), v: function () { return DESIGN.id === d.id ? '✓ Aktiv' : ''; }, go: function () { waehleDesign(d.id); } }; };
@@ -1086,8 +1316,9 @@ function showDesignLoeschen() {
 }
 function waehleDesign(id) {
   LIVE = null;
+  delete KAPUTT[id]; setPref('eProbe', '');   // selbst gewählt: neuer Versuch
   setPref('design', id);
-  DESIGN = aktivesDesign(); zeichne(); albumColor = null; lastArt = ''; applyAccent(); refreshRows();
+  DESIGN = aktivesDesign(); probeStart(); zeichne(); albumColor = null; lastArt = ''; applyAccent(); refreshRows();
   toast('Design „' + dn(DESIGN) + '“');
 }
 
@@ -1294,7 +1525,7 @@ function showLyricsEinrichten() {
 function mediaText() {
   if (!st) return '…';
   var m = st.media;
-  if (!m) return 'Diese Prüfung braucht App-Version 3.3.\nDie kommt per Auto-Update aus dem Live-Ordner – einfach „Installieren“ bestätigen.';
+  if (!m) return 'Diese Prüfung braucht App-Version 3.3 oder neuer.\n„Nach Updates suchen“ und „Installieren“ bestätigen.';
   if (!m.ok) return tx('✗ Benachrichtigungszugriff fehlt.\nUnten auf „Zugriff erlauben“ tippen, OneOfOne einschalten, zurückkommen.');
   var lines = [], zl = false;
   (m.sessions || []).forEach(function (x) {
@@ -1311,21 +1542,22 @@ function showMedia() {
 }
 
 function setupCount() {
-  var p = st.perm, n = [p.home, lyricsNeu() ? lyricsBereit() : p.spotify, !!st.carplay.comp, p.loc, p.bt].filter(Boolean).length;
-  return n === 5 ? '✓ Alles erledigt' : n + ' von 5 erledigt';
+  var p = st.perm, alle = [p.home, lyricsNeu() ? lyricsBereit() : p.spotify, p.loc, p.bt].concat(st.carplay.comp ? [true] : []), n = alle.filter(Boolean).length;
+  return n === alle.length ? '✓ Alles erledigt' : n + ' von ' + alle.length + ' erledigt';
 }
 function showSetup() {
   listSheet('Einrichtung', function () {
+    // Ohne gefundene CarPlay-App kein nötiger Schritt. Auswählen geht trotzdem, falls sie einen unbekannten Namen hat
+    var cp = [{ l: 'CarPlay-App', v: function () { return st.carplay.comp ? '✓ ' + st.carplay.label : 'Auswählen'; }, nav: true, go: function () { pickCarplay(); } }], hat = !!st.carplay.comp;
     return group('Nötig', [
       { l: 'Als Startbildschirm festlegen', v: function () { return okOr(st.perm.home, 'Festlegen'); }, todo: function () { return !st.perm.home; }, nav: true, go: function () { A.cmd('requestHome', ''); } },
       lyricsNeu() ? { l: 'Lyrics', v: function () { return okOr(lyricsBereit(), 'Einrichten'); }, todo: function () { return !lyricsBereit(); }, nav: true, go: showLyricsEinrichten }
-        : { l: 'Spotify verbinden', v: function () { return okOr(st.perm.spotify, 'Verbinden'); }, todo: function () { return !st.perm.spotify; }, nav: true, go: function () { A.cmd('spotifyLogin', ''); } },
-      { l: 'CarPlay-App', v: function () { return st.carplay.comp ? '✓ ' + st.carplay.label : 'Auswählen'; }, todo: function () { return !st.carplay.comp; }, nav: true, go: function () { pickCarplay(); } }
-    ]) +
-    group('Empfohlen', [
+        : { l: 'Spotify verbinden', v: function () { return okOr(st.perm.spotify, 'Verbinden'); }, todo: function () { return !st.perm.spotify; }, nav: true, go: function () { A.cmd('spotifyLogin', ''); } }
+    ].concat(hat ? cp : [])) +
+    group('Empfohlen', (hat ? [] : cp).concat([
       { l: 'Standort (Tempo, Fahrt, Nachtmodus)', v: function () { return st.perm.loc && st.gps && st.gps.an === false ? 'Einschalten' : okOr(st.perm.loc, 'Erlauben'); }, todo: function () { return !st.perm.loc || !!(st.gps && st.gps.an === false); }, nav: true, go: function () { A.cmd(st.perm.loc && st.gps && st.gps.an === false ? 'standortEin' : 'perm', ''); } },
       { l: 'Bluetooth (iPhone erkennen)', v: function () { return okOr(st.perm.bt, 'Erlauben'); }, todo: function () { return !st.perm.bt; }, nav: true, go: function () { A.cmd('perm', ''); } },
-      { l: 'Helligkeit ändern (Nachtmodus)', v: function () { return okOr(st.perm.write, 'Optional'); }, nav: true, go: function () { A.cmd('writePerm', ''); } }].concat(st.perm.notif === undefined ? [] : [{ l: 'Song-Infos ohne Internet', v: function () { return okOr(st.perm.notif, 'Erlauben'); }, nav: true, go: function () { A.cmd('notifPerm', ''); } }])
+      { l: 'Helligkeit ändern (Nachtmodus)', v: function () { return okOr(st.perm.write, 'Optional'); }, nav: true, go: function () { A.cmd('writePerm', ''); } }]).concat(st.perm.notif === undefined ? [] : [{ l: 'Song-Infos ohne Internet', v: function () { return okOr(st.perm.notif, 'Erlauben'); }, nav: true, go: function () { A.cmd('notifPerm', ''); } }])
       .concat(st.phones ? [{ l: 'iPhone koppeln', v: function () { return okOr(st.phones.length > 0, 'Koppeln'); }, nav: true, go: showPair }] : []),
       // Android 13 und neuer sperren den Zugriff für Apps, die nicht aus einem Store kommen (gefunden im Emulator, 27.11.2026)
       st.perm.notif === false ? 'Lässt sich „Song-Infos“ nicht einschalten (Android 13 und neuer): Einstellungen → Apps → OneOfOne → ⋮ → „Eingeschränkte Einstellungen zulassen“, dann nochmal.' : '');
@@ -1343,11 +1575,11 @@ function pickCarplay(after) {
   });
 }
 // Widgets an/aus, pro Design. Pref wa.<design>.<typ> = '0' blendet aus. Ohne Knopfleiste öffnet langes Drücken das Menü (Regel 1).
-var WIDGET_NAMEN = { brand: 'Text oben links', status: 'iPhone-Status', clock: 'Uhr und Datum', song: 'Song und Lyrics', launcher: 'Knopfleiste', trip: 'Fahrt' };
+var WIDGET_NAMEN = { brand: 'Text oben links', status: 'iPhone-Status', clock: 'Uhr und Datum', song: 'Song und Lyrics', launcher: 'Knopfleiste', trip: 'Fahrt', tasten: 'Musiktasten' };
 function widgetAus(w) { return pref('wa.' + DESIGN.id + '.' + w.type, '1') === '0'; }
 function showWidgets() {
   listSheet('Widgets', function () {
-    return group('Design „' + dn(DESIGN) + '“', DESIGN.widgets.map(function (w) {
+    return group('Design „' + dn(DESIGN) + '“', DESIGN.widgets.concat(tastenPlatz(DESIGN) || []).map(function (w) {
       return { l: WIDGET_NAMEN[w.type] || w.type, toggle: 'wa.' + DESIGN.id + '.' + w.type, def: '1', after: function () {
         zeichne(); if (w.type === 'launcher' && widgetAus(w)) toast('Menü ohne Knopfleiste: lange auf den Startbildschirm drücken');
       } };
@@ -1399,18 +1631,18 @@ function showKanal() {
   listSheet('Update-Kanal', function () {
     return group('', [['Stabil', 'stabil'], ['Beta', 'beta']].map(function (x) {
       return { l: x[0], v: function () { return st.live.kanal === x[1] ? '✓' : ''; }, go: function () { A.cmd('kanal', x[1]); st.live.kanal = x[1]; refreshRows(); toast(tx('Suche nach neuer Version …')); } };
-    }), 'Beta bekommt neue Versionen zuerst. Kunden sind immer auf Stabil. Antwortet die eigene Adresse nicht, kommt das Update weiter aus dem Drive.');
+    }), 'Beta bekommt neue Versionen zuerst. Kunden sind immer auf Stabil. Updates kommen von 1of1radio.de.');
   });
 }
 function showVersions() {
   var list = []; try { list = JSON.parse(A.liveList()); } catch (e) {}
   listSheet('Versionen', function () {
-    return group('Aus dem Live-Ordner', [{ l: 'Immer die neueste', v: function () { return st.live.pin >= 0 ? '' : '✓'; }, go: function () { A.cmd('loadVersion', '-1'); toast('Neueste Version wird geladen'); } }].concat(list.map(function (e) {
+    return group('Von 1of1radio.de', [{ l: 'Immer die neueste', v: function () { return st.live.pin >= 0 ? '' : '✓'; }, go: function () { A.cmd('loadVersion', '-1'); toast('Neueste Version wird geladen'); } }].concat(list.map(function (e) {
       return { l: e.n === 0 ? 'Version 0 · Verbindungstest' : 'Version ' + e.n, v: function () { return st.ui === e.n ? '✓ aktiv' : ''; }, go: function () { A.cmd('loadVersion', String(e.n)); toast('Version ' + e.n + ' wird geladen'); } };
     })), list.length ? 'Eine ältere Version bleibt fest, bis du „Immer die neueste“ wählst.' : 'Noch keine Liste – „Jetzt nach Updates suchen“ tippen.');
   });
 }
-function confirmSheet(q, ok, fn) { listSheet(q, function () { return group('', [{ l: ok, go: function () { sheetBack(); fn(); } }, { l: 'Abbrechen', go: sheetBack }]); }); }
+function confirmSheet(q, ok, fn, fuss) { listSheet(q, function () { return group('', [{ l: ok, go: function () { sheetBack(); fn(); } }, { l: 'Abbrechen', go: sheetBack }], fuss); }); }
 function editTitle() { editText('Text oben links', 'title', TITEL_STD); }
 function editName() { editText('Dein Name', 'name', ''); }
 function editText(titel, k, std) {
@@ -1428,7 +1660,7 @@ function netTest() {
       tx('Datum am Radio:') + ' ' + d.toLocaleDateString(SPRACHE === 'en' ? 'en-GB' : 'de-DE') + ' ' + d.toLocaleTimeString(SPRACHE === 'en' ? 'en-GB' : 'de-DE') + (d.getFullYear() < 2025 ? '  ' + tx('✗ FALSCH – sichere Verbindungen scheitern') : '  ✓'),
       tx('WLAN/Netz:') + ' ' + tx(st.online ? '✓ verbunden' : '✗ NICHT verbunden'),
       'Oberfläche ' + window.UI_N + ' · App ' + st.v, 'WebView: ' + ((navigator.userAgent.match(/Chrome\/[\d.]+/) || ['unbekannt'])[0]), ''];
-    var tests = [['Internet allgemein', 'http://connectivitycheck.gstatic.com/generate_204'], ['Spotify', 'https://api.spotify.com/v1'], ['Lyrics (lrclib.net)', 'https://lrclib.net/api/search?q=hello'], ['Live-Ordner (Drive)', 'https://drive.google.com/embeddedfolderview?id=1SVgwx8QlCBvY9JGzBM7ub7rAED0QSEUF']];
+    var tests = [['Internet allgemein', 'http://connectivitycheck.gstatic.com/generate_204'], ['Spotify', 'https://api.spotify.com/v1'], ['Lyrics (lrclib.net)', 'https://lrclib.net/api/search?q=hello'], ['Updates (1of1radio.de)', 'https://1of1radio.de/update/stabil.json']];
     (function next(i) {
       if ($('nt')) $('nt').textContent = lines.join('\n');
       if (i >= tests.length) return;
@@ -1460,7 +1692,7 @@ window.__home = function (wasFront) {
    Zahl bis zu 2 s alt und sprang im Sekundentakt. Jetzt holt der Tacho ab App 5.8 jede Messung mit ihrem Zeitpunkt (A.gps,
    10-mal pro Sekunde), rechnet mit der Beschleunigung bis „jetzt“ weiter und gleitet weich dorthin. Ältere Apps: nur weich.
    Dazu der Vorlauf wie im Auto (Pref tachoPlus, Prozent), weil der Tacho im Auto per Gesetz etwas mehr anzeigt als GPS. */
-var TACHO = { mess: [], anzeige: 0, gezeigt: -1, takt: null, schritte: 0, faktor: 1, quelle: null, ebenen: [], mitZeit: false };
+var TACHO = { mess: [], anzeige: 0, gezeigt: -1, takt: null, schritte: 0, faktor: 1, quelle: null, ebenen: [], mitZeit: false, da: false };
 function tachoEbenen() {
   return EBENEN_DYN.filter(function (e) { return e.L.folgt === 'tempo' || (e.art === 'text' && /\{tempo\}/.test(e.L.text || '')); });
 }
@@ -1492,11 +1724,12 @@ function tachoTick() {
   var q = TACHO.quelle || (A.gps ? function () { return JSON.parse(A.gps()); } : null), jetzt = Date.now(), g, neu, alle;
   if (!!q !== TACHO.mitZeit) { TACHO.mess = []; TACHO.mitZeit = !!q; }   // Uhren nie mischen: A.gps zählt ab dem Hochfahren
   if (q) { try { g = q(); } catch (e) { return; } if (!g) return; jetzt = g.jetzt; if (g.t > 0) tachoMessung(g.kmh, g.t); }
-  var ziel = tachoZiel(jetzt);
+  var ziel = tachoZiel(jetzt), z = TACHO.mess[TACHO.mess.length - 1], da = !!z && z.v >= 0 && jetzt - z.t <= 5000, wechsel = da !== TACHO.da;
+  TACHO.da = da;
   neu = TACHO.anzeige + (ziel - TACHO.anzeige) * 0.5;   // weich, nach etwa 0,3 s am Ziel
   if (Math.abs(ziel - neu) < 0.3) neu = ziel;
   TACHO.anzeige = neu;
-  if (TACHO.gezeigt >= 0 && Math.abs(neu - TACHO.gezeigt) < 0.25) return;   // unsichtbare Änderung: nichts zeichnen
+  if (!wechsel && TACHO.gezeigt >= 0 && Math.abs(neu - TACHO.gezeigt) < 0.25) return;   // unsichtbare Änderung: nichts zeichnen
   TACHO.gezeigt = neu; TACHO.schritte++;
   alle = EBENEN_DYN;
   try { EBENEN_DYN = TACHO.ebenen; ebenenTick(ebenenDaten(mitTacho(st))); }
@@ -1520,7 +1753,7 @@ function mitTacho(s) {
   if (!s || !TACHO.takt) return s;
   var k = {}, x;
   for (x in s) k[x] = s[x];
-  k.gps = { allowed: true, fresh: true, kmh: Math.max(0, TACHO.gezeigt) * TACHO.faktor, lat: s.gps && s.gps.lat, lon: s.gps && s.gps.lon };
+  k.gps = { allowed: true, fresh: TACHO.da || !!(s.gps && s.gps.fresh), kmh: !TACHO.da ? -1 : Math.max(0, TACHO.gezeigt) * TACHO.faktor, lat: s.gps && s.gps.lat, lon: s.gps && s.gps.lon };
   return k;
 }
 function tachoText() { var p = pref('tachoPlus', '0'); return p === '0' ? 'Echtes Tempo' : '+' + p + ' %'; }
@@ -1535,13 +1768,39 @@ function showTacho() {
 window.__tachoInfo = function () { return JSON.stringify({ an: !!TACHO.takt, mitZeit: TACHO.mitZeit, anzeige: Math.round(TACHO.anzeige * 10) / 10, gezeigt: Math.round(TACHO.gezeigt * 10) / 10, faktor: TACHO.faktor, messungen: TACHO.mess.length, schritte: TACHO.schritte }); };
 window.__tachoQuelle = function (f) { TACHO.quelle = f || null; TACHO.mess = []; TACHO.mitZeit = !!f; };
 
+var homeFehler = '';
+// Einrichtungs-Pille und Datums-Warnung (ab Oberfläche 36): oben in die Mitte, sonst dorthin, wo wirklich nichts steht. Vorher lag sie bei
+// Bernstein und Aurora auf dem Datum. Solange ihr Platz frei ist, bleibt sie liegen und springt nicht.
+var PILLE_ORT = null, pilleFuer = null;
+function pilleSetzen() {
+  var p = $('setupPill').offsetWidth ? $('setupPill') : $('dateWarn'), b = p.offsetWidth, m = $('main'), W = m.offsetWidth;
+  if (!b || !W) return;
+  if (pilleFuer !== DESIGN) { pilleFuer = DESIGN; PILLE_ORT = null; }
+  var k = m.getBoundingClientRect().width / W, voll = [], i, d, h = p.offsetHeight;
+  Array.prototype.forEach.call($('home').querySelectorAll('.wbox:not(.hidden) *, .lyr text'), function (el) {
+    var t = false; for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /\S/.test(n.nodeValue)) t = true;
+    if (!t && el.tagName !== 'BUTTON' && el.tagName !== 'svg' && el.tagName !== 'canvas') return;
+    var r = el.getBoundingClientRect(); if (r.width && r.height) voll.push([r.left / k, r.top / k, r.right / k, r.bottom / k]);
+  });
+  var frei = function (o) {
+    if (o[0] - b / 2 < 16 || o[0] + b / 2 > W - 16) return false;
+    return !voll.some(function (r) { return r[0] < o[0] + b / 2 + 14 && r[2] > o[0] - b / 2 - 14 && r[1] < o[1] + h + 4 && r[3] > o[1] - 4; });
+  };
+  var orte = obenBelegt ? [[W / 2, 86], [W / 2, 20]] : [[W / 2, 20], [W / 2, 86]];
+  for (i = 0, d = 10; d < W / 2; d += 10) orte.push([W / 2 - d, 25], [W / 2 + d, 25]);   // neben dem Text, auf seiner Höhe
+  if (PILLE_ORT) orte.unshift(PILLE_ORT);
+  PILLE_ORT = null;
+  for (i = 0; i < orte.length && !PILLE_ORT; i++) if (frei(orte[i])) PILLE_ORT = orte[i];
+  var o = PILLE_ORT || [W / 2, obenBelegt ? 86 : 20];
+  p.style.left = Math.round(o[0]) + 'px'; p.style.top = o[1] + 'px';
+}
 function mainLoop() {
   var s = poll(); if (!s) return;
   clock();
   // Zündung an, während der Startbildschirm vorne ist: gleich abholen. Vorher wartete der Start bis zum nächsten Home und kam dann (18.11.2026)
   if (s.start && s.vorn !== false) aufwachen();
   cpAutoTick(s);
-  renderHome();
+  try { renderHome(); pilleSetzen(); homeFehler = ''; } catch (e) { if (String(e) !== homeFehler) { homeFehler = String(e); A.cmd('log', 'Startbildschirm: ' + e); } }
   if (EBENEN_DYN.length) try { tachoAusStand(s); tachoStart(); ebenenTick(ebenenDaten(mitTacho(s))); } catch (e) { EBENEN_DYN = []; A.cmd('log', 'Ebenen: ' + e); }
   if (sheetRefresh) sheetRefresh();
   checkNight(s);
@@ -1571,8 +1830,30 @@ var WIDGET_TYPEN = ['brand', 'status', 'clock', 'song', 'launcher', 'trip'];
 var GRENZE_WIDGETS = 8;
 var DESIGN = ORIGINAL;
 
-/** Prüft eine Design-Datei, bevor sie gezeichnet wird. Liefert den Fehler oder '' (alles gut). Regel 1: Im Zweifel bleibt das Original. */
+// Ab Oberfläche 35: Größe der Lyrics (lyrics.groesse) und die Musiktasten (tasten: groesse, form, ohne, farbe, platz).
+// Beides liegt außerhalb der Widgets und ihrer options: Ältere Oberflächen überlesen es und zeigen das Design wie bisher, statt es abzulehnen.
+var GROESSEN = ['klein', 'normal', 'gross', 'riesig'], TASTEN = ['zurueck', 'play', 'weiter'], TASTENFORMEN = ['kreis', 'leiste', 'eckig', 'symbole'];
+function pruefeTasten(t, ws, g) {
+  if (typeof t !== 'object' || t instanceof Array) return 'Musiktasten ungültig';
+  if (t.groesse != null && GROESSEN.indexOf(t.groesse) < 0) return 'Musiktasten ungültig: groesse';
+  if (t.ohne != null && (!(t.ohne instanceof Array) || t.ohne.length > 3 || !t.ohne.every(function (x) { return TASTEN.indexOf(x) >= 0; }))) return 'Musiktasten ungültig: ohne';
+  if (t.form != null && typeof t.form !== 'string') return 'Musiktasten ungültig: form';   // eine Form von morgen wird als Kreis gezeichnet
+  if (t.farbe != null && !/^#[0-9A-Fa-f]{6}$/.test(t.farbe)) return 'Musiktasten ungültig: farbe';
+  var p = t.platz; if (p == null) return '';
+  if (typeof p !== 'object' || !(p.x >= 0 && p.y >= 0 && p.w > 0 && p.h > 0 && p.x + p.w <= g.cols + 0.001 && p.y + p.h <= g.rows + 0.001)) return 'Musiktasten außerhalb des Rasters';
+  for (var i = 0; i < ws.length; i++) {
+    var v = ws[i];
+    if (p.x < v.x + v.w - 0.001 && v.x < p.x + p.w - 0.001 && p.y < v.y + v.h - 0.001 && v.y < p.y + p.h - 0.001) return 'Widgets überlappen: ' + v.id + ' und tasten';
+  }
+  return '';
+}
+
+/** Prüft eine Design-Datei, bevor sie gezeichnet wird. Liefert den Fehler oder '' (alles gut). Regel 1: Im Zweifel bleibt das Original.
+    Wirft nie: Eine beschädigte Datei (z. B. ein leeres Widget) hielt sonst den ganzen Start auf. */
 function pruefeDesign(d) {
+  try { return pruefeInhalt(d); } catch (e) { return 'Design beschädigt: ' + (e && e.message || e); }
+}
+function pruefeInhalt(d) {
   if (!d || d.format !== 1) return 'unbekanntes Format';
   var g = d.grid;
   if (!g || !(g.cols >= 4 && g.cols <= 64) || !(g.rows >= 4 && g.rows <= 64)) return 'Raster fehlt';
@@ -1596,6 +1877,8 @@ function pruefeDesign(d) {
   if (d.effects && [0, 1, 2].indexOf(d.effects.glow || 0) < 0) return 'Leuchten ungültig';
   if (l.current && ['white', 'accent', 'album'].indexOf(l.current) < 0 && !HEX.test(l.current)) return 'Lyrics-Farbe ungültig';
   if (l.dim && ['orig', 'more', 'less'].indexOf(l.dim) < 0) return 'Lyrics-Dimmung ungültig';
+  if (l.groesse && GROESSEN.indexOf(l.groesse) < 0) return 'Lyrics-Größe ungültig';
+  if (d.tasten != null) { var ft = pruefeTasten(d.tasten, d.widgets, g); if (ft) return ft; }
   if (d.fonts && d.fonts.clock && [200, 400, 500, 600, 700].indexOf(d.fonts.clock) < 0) return 'Schriftstärke ungültig';
   if (d.fonts && d.fonts.face && ['inter', 'segment', 'dotmatrix', 'outline'].indexOf(d.fonts.face) < 0) return 'Uhr-Schrift ungültig';
   if (d.effects && d.effects.album != null && typeof d.effects.album !== 'boolean') return 'Album-Farbe ungültig';
@@ -1617,7 +1900,7 @@ function pruefeDesign(d) {
     if (anim > GRENZE_ANIMATION) return 'höchstens ' + GRENZE_ANIMATION + ' bewegte Ebenen';
     if (Object.keys(bilder).length > GRENZE_BILDER) return 'höchstens ' + GRENZE_BILDER + ' Bilder';
   }
-  // Eingebettete Bilder (nur in Dateien zum Teilen, das Radio speichert sie getrennt): höchstens 2, je höchstens 700 KB
+  // Eingebettete Bilder (nur in Dateien zum Teilen, das Radio speichert sie getrennt): je höchstens 700 KB
   if (d.assets != null) {
     if (typeof d.assets !== 'object' || d.assets instanceof Array || Object.keys(d.assets).length > GRENZE_BILDER) return 'Bilder ungültig';
     for (var b in d.assets) if (!BILD_ID.test(b) || typeof d.assets[b] !== 'string' || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(d.assets[b]) || d.assets[b].length > 960000) return 'Bild ungültig: ' + b;
@@ -1657,7 +1940,7 @@ var EINGEBAUT = DESIGNS.slice();   // dazu kommen am Radio die eigenen Designs a
 /** Das Design, das gezeichnet wird: die Wahl unter „Anpassen → Design“, im Zweifel das Original. */
 function aktivesDesign() {
   var id = typeof pref === 'function' ? pref('design', 'original') : 'original';
-  for (var i = 0; i < DESIGNS.length; i++) if (DESIGNS[i].id === id && !pruefeDesign(DESIGNS[i])) return DESIGNS[i];
+  for (var i = 0; i < DESIGNS.length; i++) if (DESIGNS[i].id === id && !pruefeDesign(DESIGNS[i]) && !(typeof designGesperrt === 'function' && designGesperrt(id))) return DESIGNS[i];
   return ORIGINAL;
 }
 
@@ -1706,13 +1989,14 @@ var DOC = document;
 var ANKER = { left: 0, top: 0, center: 1, right: 2, bottom: 2 };
 var FLEX = { left: 'flex-start', top: 'flex-start', center: 'center', right: 'flex-end', bottom: 'flex-end' };
 var ohneKnoepfe = false, obenBelegt = false;
+/** Zeichnet den Startbildschirm. Scheitert ein eigenes Design dabei, springt am Radio das Original ein (designKaputt), der Editor meldet es selbst. */
 function zeichne() {
+  try { zeichneDesign(); } catch (e) { if (typeof designKaputt === 'function') designKaputt(e); else throw e; }
+}
+function zeichneDesign() {
   if (ROLE === 'overlay' || !DESIGN) return;
   var d = DESIGN, cw = 1280 / d.grid.cols, ch = 720 / d.grid.rows, benutzt = {};
-  d.widgets.forEach(function (w) {
-    var el = DOC.querySelector('[data-w="' + w.type + '"]'); if (!el) return;
-    if (typeof widgetAus === 'function' && widgetAus(w)) return;   // am Radio ausgeblendet (Anpassen → Widgets)
-    benutzt[w.type] = true;
+  var setz = function (el, w) {
     var a = (w.anchor || 'center center').split(' '), al = (w.align || 'center center').split(' ');
     var ah = ANKER[a[0]] == null ? 1 : ANKER[a[0]], av = ANKER[a[1]] == null ? 1 : ANKER[a[1]];
     el.style.left = (w.x * cw + ah * LAYOUT.dx) + 'px';
@@ -1721,21 +2005,58 @@ function zeichne() {
     el.style.height = (w.h * ch) + 'px';
     el.style.alignItems = FLEX[al[0]] || 'center';
     el.style.justifyContent = FLEX[al[1]] || 'center';
-    el.className = 'wbox' + stilKlassen(w);
+  };
+  d.widgets.forEach(function (w) {
+    var el = DOC.querySelector('[data-w="' + w.type + '"]'); if (!el) return;
+    if (typeof widgetAus === 'function' && widgetAus(w)) return;   // am Radio ausgeblendet (Anpassen → Widgets)
+    benutzt[w.type] = true; setz(el, w);
+    el.className = 'wbox' + stilKlassen(w) + (w.type === 'song' ? lyrGroesse(d) : '');
     var fb = w.options && w.options.farben || [];
     el.style.setProperty('--cta1', fb[0] || ''); el.style.setProperty('--cta2', fb[1] || '');
   });
+  zeichneTasten(d, setz, benutzt);
   Array.prototype.forEach.call(DOC.querySelectorAll('[data-w]'), function (el) {
     if (!benutzt[el.getAttribute('data-w')]) el.classList.add('hidden');
   });
   ohneKnoepfe = !benutzt.launcher;
   // Liegt oben in der Mitte ein Widget, rücken Einrichtungs-Pille und Datums-Warnung darunter
-  obenBelegt = d.widgets.some(function (w) { return benutzt[w.type] && w.y * ch < 80 && w.x * cw < 700 && (w.x + w.w) * cw > 580; });
+  obenBelegt = d.widgets.concat(benutzt.tasten ? [tastenPlatz(d)] : []).some(function (w) { return benutzt[w.type] && w.y * ch < 80 && w.x * cw < 700 && (w.x + w.w) * cw > 580; });
   var home = DOC.getElementById('home'); if (home) home.classList.toggle('oben-belegt', obenBelegt);
   zeichneForm(d, cw, ch);
   // Regel 1: Eine kaputte Ebene darf den Startbildschirm nie lahmlegen. Dann eben ohne Ebenen.
   try { zeichneEbenen(d); } catch (e) { EBENEN_DYN = []; EB_ANIM = []; if (typeof console !== 'undefined') console.warn('Ebenen: ' + e); }
   uhrStand = '';
+}
+
+/** Das Zeichen auf der Play-Taste. Das Dreieck liegt mit seinem Schwerpunkt in der Mitte, sonst wirkt es nach links verschoben */
+function playZeichen(el, laeuft) {
+  el.innerHTML = laeuft ? '<rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/>' : '<path d="M8 4.5l12 7.5-12 7.5z"/>';
+}
+function lyrGroesse(d) { var g = d.lyrics && d.lyrics.groesse; return GROESSEN.indexOf(g) >= 0 && g !== 'normal' ? ' w-lg-' + g : ''; }
+/** Eigener Platz der Musiktasten wie ein Widget, sonst null (dann stehen sie unter dem Song) */
+function tastenPlatz(d) { var p = d.tasten && d.tasten.platz; return p ? { id: 'tasten', type: 'tasten', x: p.x, y: p.y, w: p.w, h: p.h, anchor: p.anchor, align: p.align } : null; }
+/** Musiktasten: Größe, einzelne aus und der eigene Platz. Die Knöpfe selbst ziehen um, ihre Klicks bleiben dran. */
+function zeichneTasten(d, setz, benutzt) {
+  var b = DOC.querySelector('.tasten'), song = DOC.querySelector('[data-w="song"]'), el = DOC.querySelector('[data-w="tasten"]'), t = d.tasten || {}, p = tastenPlatz(d), k = 'tasten';
+  if (!b || !song || !el) return;
+  var wo = p ? el : song; if (b.parentNode !== wo) wo.appendChild(b);
+  if (GROESSEN.indexOf(t.groesse) >= 0 && t.groesse !== 'normal') k += ' t-' + t.groesse;
+  if (TASTENFORMEN.indexOf(t.form) > 0) k += ' t-f-' + t.form;
+  (t.ohne || []).forEach(function (x) { if (TASTEN.indexOf(x) >= 0) k += ' t-ohne-' + x; });
+  b.className = k;
+  if (!p || (typeof widgetAus === 'function' && widgetAus(p))) return;
+  var s = d.widgets.filter(function (w) { return w.type === 'song'; })[0], o = s && s.options || {};
+  if (o.tasten === false) return;   // aus, auch am eigenen Platz
+  benutzt.tasten = true; setz(el, p); el.className = 'wbox';
+  el.style.setProperty('--cta1', t.farbe || o.farben && o.farben[0] || '');
+}
+/** Große Lyrics: Eine Zeile, die nicht in die Breite passt, wird allein kleiner (nie unter die normale Größe), statt mit „…“ zu enden */
+function lyrPassen() {
+  var el = DOC.getElementById('lCur'), w = DOC.querySelector('[data-w="song"]'); if (!el || !w) return;
+  var m = /w-lg-(gross|riesig)/.exec(w.className), klein = m ? (m[1] === 'gross' ? 0.77 : 0.61) : 1, stand = el.textContent + '|' + w.className + '|' + w.style.width;
+  if (el._passt === stand || !el.offsetWidth) return;
+  el._passt = stand; el.style.removeProperty('--lf'); if (!m) return;
+  for (var f = 1; f > klein && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 6);) { f = Math.max(klein, f - 0.08); el.style.setProperty('--lf', f.toFixed(2)); }
 }
 
 // Widget-Stile aus options: nur diese Werte, sie werden zu CSS-Klassen (w-<wert>), nichts anderes gelangt ins Dokument
@@ -1885,7 +2206,7 @@ function punktSvg(t, hoehe) {
 // Ebenen mit „folgt“ ändern sich mit Uhrzeit, Song oder Tempo. Sie bekommen ein eigenes SVG und werden nur nachgeführt,
 // wenn sich ihr Wert ändert (ebenenTick, höchstens zweimal pro Sekunde).
 var EBENEN_TYPEN = ['kreis', 'rechteck', 'ring', 'bogen', 'skala', 'linie', 'band', 'leuchten', 'verlauf', 'muster', 'text', 'bild'];
-var GRENZE_EBENEN = 24, GRENZE_ANIMATION = 2, GRENZE_BILDER = 2;
+var GRENZE_EBENEN = 24, GRENZE_ANIMATION = 2, GRENZE_BILDER = 6;   // Bilder: bis Oberfläche 34 waren es 2
 var BILD_ID = /^b-[a-z0-9]{6,24}$/;
 var HEX6 = /^#[0-9A-Fa-f]{6}$/;
 var ANKER_WERTE = ['left top', 'center top', 'right top', 'left center', 'center center', 'right center', 'left bottom', 'center bottom', 'right bottom'];
@@ -1968,14 +2289,18 @@ var EB_MONATE_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'Jul
 function ebenenDaten(s, jetzt) {
   var d = jetzt || new Date(), sp = s && s.sp || {}, gps = s && s.gps || {}, h = d.getHours(), m = d.getMinutes(), sek = d.getSeconds();
   var p = function (n) { return (n < 10 ? '0' : '') + n; }, en = typeof SPRACHE !== 'undefined' && SPRACHE === 'en';
-  var kmh = gps.fresh ? Math.max(0, Math.round(gps.kmh || 0)) : 0, km = s && s.trip ? (Math.round(s.trip.km * 10) / 10).toFixed(1) : '0.0';
+  // Ohne GPS steht „—“ da, nicht 0: Das Radio weiß es dann nicht. Ganz ohne Zustand (Vorschau im Editor) bleibt die 0
+  var hatTempo = !s || (gps.fresh && !(gps.kmh < 0)), kmh = gps.fresh ? Math.max(0, Math.round(gps.kmh || 0)) : 0;
+  var km = !s ? '0.0' : s.trip && kmBekannt(s) ? (Math.round(s.trip.km * 10) / 10).toFixed(1) : '—';
   var tag = (en ? EB_TAGE_EN : EB_TAGE)[d.getDay()], mon = (en ? EB_MONATE_EN : EB_MONATE)[d.getMonth()];
   var gruss = h < 11 ? 'Guten Morgen' : h < 18 ? 'Hallo' : 'Guten Abend', hat = !!(sp.has && sp.dur);
   return { sek: sek, min: m + sek / 60, std: h % 12 + m / 60, song: hat ? Math.max(0, Math.min(1, sp.pos / sp.dur)) : 0, kmh: kmh,
     texte: { zeit: p(h) + ':' + p(m), datum: en ? tag + ', ' + mon + ' ' + d.getDate() : tag + ', ' + d.getDate() + '. ' + mon, tag: tag,
-      titel: sp.has ? sp.title || '' : '', interpret: sp.has ? sp.artist || '' : '', tempo: String(kmh), km: en ? km : km.replace('.', ','),
+      titel: sp.has ? sp.title || '' : '', interpret: sp.has ? sp.artist || '' : '', tempo: hatTempo ? String(kmh) : '—', km: en ? km : km.replace('.', ','),
       gruss: typeof tx === 'function' ? tx(gruss) : gruss, name: typeof pref === 'function' ? pref('name', '') : '' } };
 }
+/** Kennt das Radio die gefahrene Strecke? Ohne GPS bliebe sie auf 0,0 stehen */
+function kmBekannt(s) { return s.trip.km >= 0.05 || !!(s.gps && s.gps.fresh); }
 function ebText(L, D) {
   var t = D && D.texte || {};
   var s = String(L.text == null ? 'Text' : L.text);
@@ -2138,6 +2463,15 @@ function ebKasten(L, dx, dy) {
   var r = Math.sqrt(breit * breit + L.h * L.h) / 2 + (L.dicke || 0) * 3 + (L.leuchten || 0) * 40 + 30;
   return { x: L.x + ah * dx - r, y: L.y + av * dy - r, s: 2 * r };
 }
+/** Breitbild: Eine waagerechte Linie über (fast) die ganze Breite wächst mit, die Widgets am Rand rücken ja auch nach außen.
+    Liegt sie in einem ebenso breiten Rechteck, bleibt sie: Der Rahmen wächst auch nicht. Auf 16:9 ändert sich nichts. */
+function ebBreit(L, d) {
+  if (LAYOUT.dx <= 0 || L.type !== 'linie' || L.rot || L.start === 'mitte' || L.w < 1100 || Math.abs(L.x - 640) > 40 || !/^center/.test(L.anchor || 'center')) return L;
+  if (d.layers.some(function (r) { return r.type === 'rechteck' && !r.aus && r.w >= L.w - 60 && r.w < 1280 && Math.abs(r.y - L.y) <= r.h / 2; })) return L;
+  var k = {}, x; for (x in L) k[x] = L[x];
+  k.w = L.w + 2 * LAYOUT.dx;
+  return k;
+}
 function zeichneEbenen(d) {
   EBENEN_DYN = []; EB_ANIM = [];
   var W = f2(1280 + 2 * LAYOUT.dx), H = f2(720 + 2 * LAYOUT.dy);
@@ -2154,6 +2488,7 @@ function zeichneEbenen(d) {
     var html = '', lauf = '';
     (d.layers || []).forEach(function (L) {
       if ((L.z || 'hinten') !== z || L.aus) return;
+      L = ebBreit(L, d);
       var e = ebeneSvg(L, 'e-', LAYOUT.dx, LAYOUT.dy);
       if (!e.dyn && !L.animation) { lauf += e.svg; return; }
       if (lauf) { html += huelle(lauf); lauf = ''; }
@@ -2241,11 +2576,42 @@ window.__designZurueck = function () { DESIGN = aktivesDesign(); zeichne(); appl
 // Das Radio speichert sie (Core.designSpeichern, filesDir/designs), hier werden sie geprüft und hinter die eingebauten gehängt.
 // Was die Prüfung nicht besteht, erscheint nicht (Regel 1).
 var EIGENE = [], LIVE = null, liveT = null, messT = null;
+/* Ein eigenes Design darf den Startbildschirm nie lahmlegen (Regel 1), zwei Netze:
+   - Es wirft beim Zeichnen einen Fehler (designKaputt): sofort das Original, bis zum Neuladen oder bis man es wieder wählt.
+   - Es reißt die ganze Seite mit (Absturz, Speicher): Pref eProbe „kennung|versuche“ zählt Starts, die keine 15 s überstanden haben.
+     Beim dritten läuft das Original. Sonst hielte der Wächter der App die Oberfläche für kaputt, und die eingebaute zeigt dasselbe Design.
+     Ab Oberfläche 36 mit App 5.20 „kennung|versuche|hochfahren|neustarts“: Ging dazwischen das ganze Radio aus (Strom weg, Boot-Zähler anders),
+     war es nicht das Design, die Zählung fängt neu an. Erst nach vier solchen Starts hintereinander sperrt es auch das, falls das Design das Radio umwirft. */
+var KAPUTT = {}, probeT = null, liveNeu = false;
+function designGesperrt(id) { var p = pref('eProbe', '').split('|'); return !!KAPUTT[id] || (p[0] === id && (+p[1] >= 2 || +p[3] >= 3)); }
+function designKaputt(e) {
+  if (liveNeu || DESIGN === ORIGINAL) throw e;   // Live-Vorschau meldet den Fehler ans Handy, beim Original greift der Wächter der App
+  var id = DESIGN.id;
+  A.cmd('log', 'Design ' + id + ' scheitert, nehme das Original: ' + (e && e.message || e));
+  if (!LIVE) KAPUTT[id] = 1;
+  LIVE = null; DESIGN = ORIGINAL;
+  zeichne(); applyAccent();
+  toast('Dein Design macht Probleme, deshalb läuft jetzt „MidnightPerfection“');
+}
+function probeStart() {
+  clearTimeout(probeT); probeT = null;
+  if (ROLE === 'overlay' || LIVE || DESIGN.id.indexOf('e-') !== 0) return;
+  var p = pref('eProbe', '').split('|'), gleich = p[0] === DESIGN.id, boot = '';
+  try { boot = String(JSON.parse(A.state()).boot || ''); } catch (e) {}   // vor App 5.20 leer: zählt wie bisher
+  var neu = gleich && boot && p[2] && p[2] !== boot;
+  setPref('eProbe', [DESIGN.id, gleich && !neu ? (+p[1] || 0) + 1 : 1, boot, (gleich && +p[3] || 0) + (neu ? 1 : 0)].join('|'));
+  probeT = setTimeout(probeOk, 15000);
+}
+// Bestanden: 15 s gelaufen, ordentlich neu geladen oder vorher von CarPlay verdeckt
+function probeOk() { if (probeT) { clearTimeout(probeT); probeT = null; setPref('eProbe', ''); } }
+document.addEventListener('visibilitychange', function () { if (document.hidden) probeOk(); });
+window.addEventListener('pagehide', probeOk);
 function eigeneLaden() {
   var liste = [];
   try { liste = JSON.parse(A.eigeneDesigns ? A.eigeneDesigns() : '[]'); } catch (e) { liste = []; }
   EIGENE = (liste instanceof Array ? liste : []).filter(function (d) {
     var f = d && typeof d.id === 'string' && d.id.indexOf('e-') === 0 ? pruefeDesign(d) : 'Kennung muss mit e- beginnen';
+    if (!f) d.name = String(d.name == null ? d.id : d.name);
     if (f) try { A.cmd('log', 'Eigenes Design abgelehnt: ' + (d && d.name) + ' – ' + f); } catch (e) {}
     return !f;
   });
@@ -2261,7 +2627,8 @@ function uiInfoSenden() {
 // Das Radio hat ein eigenes Design gespeichert oder gelöscht (Core.designSpeichern/designLoeschen)
 window.__eigeneDesigns = function () {
   eigeneLaden(); uiInfoSenden();
-  if (!LIVE) { DESIGN = aktivesDesign(); zeichne(); albumColor = null; lastArt = ''; applyAccent(); }
+  KAPUTT = {}; setPref('eProbe', '');   // geändert: neuer Versuch
+  if (!LIVE) { DESIGN = aktivesDesign(); probeStart(); zeichne(); albumColor = null; lastArt = ''; applyAccent(); }
   if (sheetStack.length) renderSheet();
   return 'eigene: ' + EIGENE.length;
 };
@@ -2272,8 +2639,8 @@ window.__designLive = function (d) {
   if (f) { A.cmd('leistung', JSON.stringify({ ok: false, err: f })); return 'abgelehnt: ' + f; }
   if (!LIVE) { closeSheets(); setRoute('home'); }
   var t0 = Date.now();
-  try { LIVE = d; DESIGN = d; zeichne(); applyAccent(); clock(); if (st) ebenenTick(ebenenDaten(st)); }
-  catch (e) { LIVE = null; DESIGN = aktivesDesign(); zeichne(); applyAccent(); A.cmd('leistung', JSON.stringify({ ok: false, err: String(e && e.message || e) })); return 'Fehler'; }
+  try { liveNeu = true; LIVE = d; DESIGN = d; zeichne(); applyAccent(); clock(); if (st) ebenenTick(ebenenDaten(st)); liveNeu = false; }
+  catch (e) { liveNeu = false; LIVE = null; DESIGN = aktivesDesign(); zeichne(); applyAccent(); A.cmd('leistung', JSON.stringify({ ok: false, err: String(e && e.message || e) })); return 'Fehler'; }
   var ms = Date.now() - t0;
   clearTimeout(liveT); liveT = setTimeout(window.__designLiveEnde, 180000);
   clearTimeout(messT); messT = setTimeout(function () {
@@ -2305,7 +2672,7 @@ function messen(dauer, fertig) {
 }
 
 // ------------------------------------------------------------------ Alte WebView am Radio: Flex-Abstände (gap) nachbauen
-var GAPS = { pill: 14, bigbtn: 10, shead: 16, row: 16, app: 8 };
+var GAPS = { pill: 14, bigbtn: 10, row: 16, app: 8 };   // .shead ab Oberfläche 34 mit Rändern statt gap
 function flexGapOk() {
   var d = document.createElement('div'); d.style.cssText = 'display:flex;flex-direction:column;gap:1px;position:absolute';
   d.appendChild(document.createElement('div')); d.appendChild(document.createElement('div'));
@@ -2342,6 +2709,7 @@ function init() {
   eigeneLaden(); uiInfoSenden();
   var fehler = pruefeDesign(DESIGN = aktivesDesign());
   if (fehler) { console.warn('Design abgelehnt, nehme das Original: ' + fehler); DESIGN = ORIGINAL; }
+  probeStart();
   applyAccent();
   if (ROLE === 'overlay') {
     document.documentElement.classList.add('ov'); document.body.classList.add('ov');
@@ -2356,6 +2724,10 @@ function init() {
     mainLoop(); setInterval(mainLoop, 500); setInterval(karaTick, 100);
     if (s && location.hash === '#settings') showSettings();
     if (s && location.hash === '#setup') showSetup();
+    if (pref('eProbe', '') && DESIGN === ORIGINAL && designGesperrt(pref('design', ''))) {
+      A.cmd('log', 'Design ' + pref('design', '') + ' gesperrt: Der Startbildschirm ist damit zweimal abgestürzt');
+      toast('Dein Design macht Probleme, deshalb läuft jetzt „MidnightPerfection“');
+    }
   }
   if (A.ready) A.ready();
 }
