@@ -56,7 +56,7 @@ h1{margin-top:14px;font-weight:200;font-size:42px;line-height:1.08;letter-spacin
 
   <div class="karte" id="ohneApp">
     <b data-en="No OneOfOne on this iPhone yet?">Noch kein OneOfOne auf diesem iPhone?</b>
-    <span id="laden" data-en="The iPhone app is coming to the App Store soon.">Die iPhone-App kommt bald in den App Store.</span>
+    <span id="laden" data-en="The iPhone app is in the App Store.">Die iPhone-App gibt es im App Store.</span>
   </div>
 
   <p class="fuss"><a href="../impressum.html" data-en="Legal notice">Impressum</a><a href="../datenschutz.html" data-en="Privacy">Datenschutz</a></p>
@@ -65,8 +65,8 @@ h1{margin-top:14px;font-weight:200;font-size:42px;line-height:1.08;letter-spacin
 
 <script>
 (function () {
-  // Sobald die iPhone-App im App Store ist: Adresse hier eintragen (wie LINKS.ios in js/site.js)
-  var APP_STORE = '';
+  // Store-Adresse der iPhone-App (wie LINKS.ios in js/site.js)
+  var APP_STORE = 'https://apps.apple.com/app/id6851347402';
   if (APP_STORE) {
     var l = document.getElementById('laden');
     l.setAttribute('data-en', '<a href="' + APP_STORE + '">Get it in the App Store</a>, then come back here.');

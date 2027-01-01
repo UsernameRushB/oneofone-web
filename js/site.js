@@ -4,8 +4,9 @@
 (function () {
   'use strict';
 
-  // Sobald es die Apps öffentlich gibt: Adressen hier eintragen. Leer = Karte zeigt „Bald verfügbar“.
-  var LINKS = { apk: 'radio/', ios: '' };
+  // Adressen zum Laden. Leer = Karte zeigt „Bald verfügbar“. Die Store-Adresse steht ohne Land, Apple wählt selbst das richtige.
+  // Sie steht auch in index.html (Karte), hilfe/, lyrics/ und radio/.
+  var LINKS = { apk: 'radio/', ios: 'https://apps.apple.com/app/id6851347402' };
 
   var DESIGNS = [
     { id: 'bernstein', name: { de: 'Bernstein', en: 'Amber' } },
